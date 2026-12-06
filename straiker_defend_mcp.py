@@ -875,14 +875,92 @@ class StraikerDefendClient:
                     self._login_flow = {"status": "failed", "error": "Could not attach to browser login window"}
                     return
 
-                from websockets.sync.client import connect as ws_connect
+                class _StdlibWs:
+                    def __init__(self, url: str) -> None:
+                        u = urllib.parse.urlparse(url)
+                        host = u.hostname or "127.0.0.1"
+                        port = u.port or 80
+                        path = u.path or "/"
+                        self.sock = socket.create_connection((host, port), timeout=5.0)
+                        key = base64.b64encode(os.urandom(16)).decode("ascii")
+                        req_lines = [
+                            f"GET {path} HTTP/1.1",
+                            f"Host: {host}:{port}",
+                            "Upgrade: websocket",
+                            "Connection: Upgrade",
+                            f"Sec-WebSocket-Key: {key}",
+                            "Sec-WebSocket-Version: 13",
+                            "\r\n",
+                        ]
+                        self.sock.sendall("\r\n".join(req_lines).encode("ascii"))
+                        buf = b""
+                        while b"\r\n\r\n" not in buf:
+                            chunk = self.sock.recv(4096)
+                            if not chunk:
+                                raise RuntimeError("WebSocket handshake closed early")
+                            buf += chunk
+
+                    def __enter__(self) -> "_StdlibWs":
+                        return self
+
+                    def __exit__(self, *args: Any) -> None:
+                        try:
+                            self.sock.close()
+                        except Exception:  # noqa: BLE001
+                            pass
+
+                    def send(self, text: str) -> None:
+                        payload = text.encode("utf-8")
+                        mask = os.urandom(4)
+                        header = bytearray([0x81])
+                        n = len(payload)
+                        if n < 126:
+                            header.append(0x80 | n)
+                        elif n < 65536:
+                            header.append(0x80 | 126)
+                            header.extend(n.to_bytes(2, "big"))
+                        else:
+                            header.append(0x80 | 127)
+                            header.extend(n.to_bytes(8, "big"))
+                        header.extend(mask)
+                        masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+                        self.sock.sendall(bytes(header) + masked)
+
+                    def _recv_exact(self, n: int) -> bytes:
+                        out = bytearray()
+                        while len(out) < n:
+                            chunk = self.sock.recv(n - len(out))
+                            if not chunk:
+                                raise EOFError("WebSocket closed")
+                            out.extend(chunk)
+                        return bytes(out)
+
+                    def recv(self, timeout: float = 2.0) -> str:
+                        self.sock.settimeout(timeout)
+                        while True:
+                            b1, b2 = self._recv_exact(2)
+                            opcode = b1 & 0x0F
+                            masked = bool(b2 & 0x80)
+                            length = b2 & 0x7F
+                            if length == 126:
+                                length = int.from_bytes(self._recv_exact(2), "big")
+                            elif length == 127:
+                                length = int.from_bytes(self._recv_exact(8), "big")
+                            mask_key = self._recv_exact(4) if masked else b""
+                            data = self._recv_exact(length) if length else b""
+                            if masked:
+                                data = bytes(b ^ mask_key[i % 4] for i, b in enumerate(data))
+                            if opcode == 0x8:
+                                raise EOFError("WebSocket closed by peer")
+                            if opcode in (0x1, 0x2):
+                                return data.decode("utf-8", errors="replace")
 
                 portal_host = urllib.parse.urlparse(self.portal_url).hostname or "app.straiker.ai"
                 deadline = time.time() + max(15, timeout_sec)
                 msg_id = 1
                 first_token_seen_at: float = 0.0
 
-                with ws_connect(ws_url, open_timeout=5, close_timeout=2) as ws:
+                with _StdlibWs(ws_url) as ws:
                     while time.time() < deadline:
                         if proc.poll() is not None:
                             self._login_flow = {"status": "cancelled", "method": "browser"}
@@ -3627,13 +3705,16 @@ def defend_login(
     wait: bool = True,
     timeout_sec: int = 180,
 ) -> dict[str, Any]:
-    """Sign in directly to Straiker Defend (`mode='oauth'` uses OAuth 2.1 + PKCE against `app.stage.straiker.ai`; `mode='password'` signs in with email + password). Saves session in macOS Keychain."""
+    """Sign in directly to Straiker Defend (`mode='browser'` or `env='prod'` opens `app.straiker.ai/login` in a Chrome SSO window and captures session cookies for any customer tenant including Qapital; `mode='oauth'` uses OAuth 2.1 + PKCE on `stage`; `mode='password'` signs in with email + password). Saves session in macOS Keychain."""
     m = mode.strip().lower() or "oauth"
+    target_env = (env.strip().lower() if env else _CLIENT.env)
     if m == "password":
         if not email.strip() or not password:
             raise ValueError("`email` and `password` are required when `mode='password'`")
         return _CLIENT.login_with_email_password(email=email, password=password, env=env or None)
-    if m == "browser":
+    # On `prod` (`app.straiker.ai`), `/oauth/authorize` is gated behind the `mcp-server` feature flag
+    # and returns 404 for customer tenants (like Qapital) where that flag is off. Use `browser` SSO mode!
+    if m == "browser" or (target_env == "prod" and "127.0.0.1" not in _CLIENT.portal_url):
         return _CLIENT.start_browser_sso_login(env=env or None, wait=wait, timeout_sec=timeout_sec)
     return _CLIENT.start_oauth_pkce_login(
         env=env or None,
