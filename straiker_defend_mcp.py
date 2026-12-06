@@ -838,8 +838,9 @@ class StraikerDefendClient:
                 "--remote-allow-origins=*",
                 "--no-first-run",
                 "--no-default-browser-check",
-                "--window-size=480,720",
-                f"--app={login_url}",
+                "--window-size=520,760",
+                "--new-window",
+                login_url,
             ],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -966,14 +967,17 @@ class StraikerDefendClient:
                             self._login_flow = {"status": "cancelled", "method": "browser"}
                             return
 
-                        req_cookies_id = msg_id
-                        msg_id += 1
-                        ws.send(json.dumps({"id": req_cookies_id, "method": "Network.getAllCookies"}))
                         cookies: list[dict[str, Any]] = []
-                        for _ in range(6):
-                            raw = json.loads(ws.recv(timeout=2.0))
-                            if raw.get("id") == req_cookies_id:
-                                cookies = (raw.get("result") or {}).get("cookies") or []
+                        for cdp_method in ("Storage.getCookies", "Network.getAllCookies"):
+                            req_cookies_id = msg_id
+                            msg_id += 1
+                            ws.send(json.dumps({"id": req_cookies_id, "method": cdp_method}))
+                            for _ in range(6):
+                                raw = json.loads(ws.recv(timeout=2.0))
+                                if raw.get("id") == req_cookies_id:
+                                    cookies = (raw.get("result") or {}).get("cookies") or []
+                                    break
+                            if cookies:
                                 break
 
                         req_targets_id = msg_id
@@ -985,6 +989,14 @@ class StraikerDefendClient:
                             if raw.get("id") == req_targets_id:
                                 targets = (raw.get("result") or {}).get("targetInfos") or []
                                 break
+                        if not targets:
+                            try:
+                                with urllib.request.urlopen(
+                                    f"http://127.0.0.1:{debug_port}/json/list", timeout=1.0
+                                ) as r_list:
+                                    targets = json.loads(r_list.read().decode("utf-8"))
+                            except Exception:  # noqa: BLE001
+                                targets = []
 
                         cookie_map: dict[str, str] = {}
                         for c in cookies:
@@ -1006,8 +1018,8 @@ class StraikerDefendClient:
                         )
 
                         id_tok = cookie_map.get("auth-id-token", "")
-                        ref_tok = cookie_map.get("auth-refresh", "")
-                        ten_id = cookie_map.get("straiker-id", "")
+                        ref_tok = cookie_map.get("auth-refresh-token") or cookie_map.get("auth-refresh", "")
+                        ten_id = cookie_map.get("straiker-id") or cookie_map.get("straiker_id", "")
 
                         if id_tok and past_login:
                             if not first_token_seen_at:
@@ -1463,7 +1475,8 @@ class StraikerDefendClient:
         if self._id_token:
             claims = _decode_jwt_claims_unverified(self._id_token)
             exp = float(claims.get("exp") or 0.0)
-            if exp == 0.0 or time.time() < exp:
+            scope_str = str(claims.get("scope") or "")
+            if not scope_str.startswith("mcp:") and (exp == 0.0 or time.time() < exp):
                 return self._id_token
         # Only use OAuth 2.1 access_token as a Portal cookie if it does NOT carry an `mcp:*` scope
         # (`app.{env}.straiker.ai` hooks.server.ts rejects `scope: "mcp:*"` JWTs as browser cookies).
@@ -3712,9 +3725,10 @@ def defend_login(
         if not email.strip() or not password:
             raise ValueError("`email` and `password` are required when `mode='password'`")
         return _CLIENT.login_with_email_password(email=email, password=password, env=env or None)
-    # On `prod` (`app.straiker.ai`), `/oauth/authorize` is gated behind the `mcp-server` feature flag
-    # and returns 404 for customer tenants (like Qapital) where that flag is off. Use `browser` SSO mode!
-    if m == "browser" or (target_env == "prod" and "127.0.0.1" not in _CLIENT.portal_url):
+    # On real `app.{prod,stage,dev}.straiker.ai`, use `browser` SSO mode whenever Chrome is available
+    # so we capture real Portal `auth-id-token` + `auth-refresh` cookies (unlocking all 1,031 Portal RPCs
+    # and avoiding `/oauth/authorize` 404s on tenants without the `mcp-server` feature flag).
+    if m == "browser" or (m == "oauth" and "127.0.0.1" not in _CLIENT.portal_url and _find_chromium_binary()):
         return _CLIENT.start_browser_sso_login(env=env or None, wait=wait, timeout_sec=timeout_sec)
     return _CLIENT.start_oauth_pkce_login(
         env=env or None,
