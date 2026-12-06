@@ -991,6 +991,12 @@ class StraikerDefendClient:
 
         ephemeral_server: http.server.HTTPServer | None = None
         done_evt = threading.Event()
+        if not callback_url and _KEYCHAIN_TEST_STORE is None and "127.0.0.1" not in self.portal_url:
+            try:
+                with socket.create_connection(("127.0.0.1", 8787), timeout=0.25):
+                    callback_url = "http://127.0.0.1:8787/api/mcp/oauth/callback"
+            except OSError:
+                pass
         standalone_loopback = not bool(callback_url)
 
         if standalone_loopback:
@@ -1003,10 +1009,23 @@ class StraikerDefendClient:
 
                 def do_GET(self) -> None:  # noqa: N802
                     parsed = urllib.parse.urlparse(self.path)
+                    if parsed.path == "/favicon.ico":
+                        self.send_response(204)
+                        self.end_headers()
+                        return
                     qs = urllib.parse.parse_qs(parsed.query)
                     code = (qs.get("code") or [""])[0]
                     state = (qs.get("state") or [""])[0]
                     err = (qs.get("error") or [""])[0]
+                    if not code and not err:
+                        html = "<html><body style='font-family:monospace;background:#09090b;color:#e4e4e7;padding:32px'><h3>Waiting for Straiker OAuth callback...</h3></body></html>"
+                        raw = html.encode("utf-8")
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        self.send_header("Content-Length", str(len(raw)))
+                        self.end_headers()
+                        self.wfile.write(raw)
+                        return
                     if err:
                         outer._login_flow = {"status": "failed", "method": "oauth", "error": err}
                         html = f"<html><body style='font-family:monospace;background:#09090b;color:#fca5a5;padding:32px'><h3>Straiker OAuth failed: {err}</h3></body></html>"
@@ -1014,7 +1033,7 @@ class StraikerDefendClient:
                     else:
                         try:
                             outer.complete_oauth_callback(code=code, state=state)
-                            html = "<html><body style='font-family:monospace;background:#09090b;color:#86efac;padding:32px'><h3>Signed in to Straiker Defend.</h3><p>Returning…</p><script>window.close()</script></body></html>"
+                            html = "<html><body style='font-family:monospace;background:#09090b;color:#86efac;padding:32px'><h3>Signed in to Straiker Defend.</h3><p>You can close this tab and return to Claude Code / Cursor.</p><script>window.close()</script></body></html>"
                             self.send_response(200)
                         except Exception as exc:  # noqa: BLE001
                             html = f"<html><body style='font-family:monospace;background:#09090b;color:#fca5a5;padding:32px'><h3>OAuth callback error: {exc}</h3></body></html>"
@@ -1030,13 +1049,15 @@ class StraikerDefendClient:
             cb_port = int(ephemeral_server.server_address[1])
             callback_url = f"http://127.0.0.1:{cb_port}/oauth/callback"
 
-            def _serve_once() -> None:
+            def _serve_loop() -> None:
                 assert ephemeral_server is not None
-                ephemeral_server.timeout = max(15, timeout_sec)
-                ephemeral_server.handle_request()
+                ephemeral_server.timeout = 1.0
+                deadline = time.time() + max(60, timeout_sec)
+                while not done_evt.is_set() and time.time() < deadline:
+                    ephemeral_server.handle_request()
                 ephemeral_server.server_close()
 
-            threading.Thread(target=_serve_once, daemon=True, name="straiker-oauth-cb").start()
+            threading.Thread(target=_serve_loop, daemon=True, name="straiker-oauth-cb").start()
 
         # RFC 7591 Dynamic Client Registration on app.stage.straiker.ai/oauth/register
         # Cache public PKCE client_id (`token_endpoint_auth_method="none"`, no secret) per (portal_url, callback_url)
@@ -1083,7 +1104,7 @@ class StraikerDefendClient:
         challenge = _pkce_s256(verifier)
         state = secrets.token_urlsafe(24)
 
-        self._pending_oauth[state] = {
+        pending_entry = {
             "env": self.env,
             "portal_url": self.portal_url,
             "client_id": client_id,
@@ -1092,6 +1113,24 @@ class StraikerDefendClient:
             "return_to": return_to or "/?mcp=open",
             "created_at": time.time(),
         }
+        self._pending_oauth[state] = pending_entry
+        if _KEYCHAIN_TEST_STORE is None:
+            try:
+                pending_file = STATE_CACHE_DIR / "pending_oauth_states.json"
+                existing_pending: dict[str, Any] = {}
+                if pending_file.exists():
+                    existing_pending = json.loads(pending_file.read_text(encoding="utf-8"))
+                now_ts = time.time()
+                existing_pending = {
+                    k: v
+                    for k, v in existing_pending.items()
+                    if isinstance(v, dict) and (now_ts - float(v.get("created_at") or 0)) < 3600
+                }
+                existing_pending[state] = pending_entry
+                pending_file.parent.mkdir(parents=True, exist_ok=True)
+                pending_file.write_text(json.dumps(existing_pending, indent=2), encoding="utf-8")
+            except Exception:  # noqa: BLE001
+                pass
         authorize_url = f"{self.portal_url}/oauth/authorize?" + urllib.parse.urlencode(
             {
                 "response_type": "code",
@@ -1113,8 +1152,16 @@ class StraikerDefendClient:
         if open_browser:
             webbrowser.open(authorize_url, new=0)
 
-        if wait and ephemeral_server is not None:
-            done_evt.wait(timeout=max(15, timeout_sec) + 2)
+        if wait:
+            if ephemeral_server is not None:
+                done_evt.wait(timeout=max(15, timeout_sec) + 2)
+            else:
+                deadline = time.time() + max(15, timeout_sec)
+                while time.time() < deadline:
+                    self._sync_from_keychain()
+                    if self._get_oauth_access_token():
+                        break
+                    time.sleep(1.0)
             return self.auth_summary(verify_remote=False)
 
         return {
@@ -1130,6 +1177,16 @@ class StraikerDefendClient:
 
     def complete_oauth_callback(self, *, code: str, state: str) -> dict[str, Any]:
         pending = self._pending_oauth.pop(state, None)
+        if not pending and _KEYCHAIN_TEST_STORE is None:
+            try:
+                pending_file = STATE_CACHE_DIR / "pending_oauth_states.json"
+                if pending_file.exists():
+                    existing_pending = json.loads(pending_file.read_text(encoding="utf-8"))
+                    if isinstance(existing_pending, dict) and state in existing_pending:
+                        pending = existing_pending.pop(state)
+                        pending_file.write_text(json.dumps(existing_pending, indent=2), encoding="utf-8")
+            except Exception:  # noqa: BLE001
+                pass
         if not pending:
             raise ValueError("Unknown or expired OAuth state parameter")
         portal = str(pending["portal_url"])
