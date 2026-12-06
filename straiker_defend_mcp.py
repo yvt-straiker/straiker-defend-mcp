@@ -5103,9 +5103,9 @@ def defend_get_session_transcript(
             turns = page.get("turns")
             if isinstance(turns, list):
                 all_turns.extend(turns)
-            has_more = bool(page.get("has_more"))
-            nxt = page.get("next_cursor")
-            if has_more and isinstance(nxt, str) and nxt:
+            has_more = bool(page.get("hasMore") or page.get("has_more"))
+            nxt = page.get("nextCursor") or page.get("next_cursor")
+            if (has_more or nxt) and isinstance(nxt, str) and nxt:
                 cursor = nxt
                 continue
         break
@@ -5119,10 +5119,15 @@ def defend_get_session_transcript(
     if include_session_detail:
         try:
             out["session_detail"] = _CLIENT.call_portal_rpc(
-                "getSessionDetail", {"sessionId": sid}, kind="query"
+                "getSessionDetail", sid, kind="query"
             )
-        except Exception as exc:  # noqa: BLE001
-            out["session_detail_error"] = str(exc)
+        except Exception:  # noqa: BLE001
+            try:
+                out["session_detail"] = _CLIENT.call_portal_rpc(
+                    "getSessionDetail", {"sessionId": sid}, kind="query"
+                )
+            except Exception as exc:  # noqa: BLE001
+                out["session_detail_error"] = str(exc)
         if application_id.strip():
             try:
                 out["app_session"] = _CLIENT.call_portal_rpc(
@@ -5135,30 +5140,39 @@ def defend_get_session_transcript(
     if include_detections:
         try:
             out["detections"] = _CLIENT.call_portal_rpc(
-                "getSessionDetections", {"sessionId": sid}, kind="query"
+                "getSessionDetections", sid, kind="query"
             )
-        except Exception as exc:  # noqa: BLE001
-            out["detections_error"] = str(exc)
+        except Exception:  # noqa: BLE001
+            try:
+                out["detections"] = _CLIENT.call_portal_rpc(
+                    "getSessionDetections", {"sessionId": sid}, kind="query"
+                )
+            except Exception as exc:  # noqa: BLE001
+                out["detections_error"] = str(exc)
     return out
 
 
 def defend_get_turn(
     turn_id: str = "",
+    session_id: str = "",
     app_id: str = "",
     engine: str = "argus",
     unredacted: bool = False,
 ) -> dict[str, Any]:
-    """Fetch a single turn's trace (`pf-...` or `turn_...`), tool calls, ZAP/ZIP/ZOOM/Falcon detection signals, and interaction record (`engine`: `argus` | `iris` | `unredacted` | `exchange_context`)."""
+    """Fetch a single agentic turn (`turn_ref` UUID, `pf-...`, or `session_id` `sess_...`), including the user prompt, tool calls (`PreToolUse`/`PostToolUse`), tool outputs, assistant response, and inline finding detections (`review_summary`)."""
     tid = turn_id.strip()
+    sid = session_id.strip()
+    if tid.startswith("sess_") and not sid:
+        sid = tid
     traces = _CLIENT.load_stage_corpus_traces() if _CLIENT.should_use_agent_config_gateway() else []
-    if not tid:
+    if not tid and not sid:
         if traces:
             tid = traces[0]["turn_id"]
         else:
             return {
                 "ok": True,
                 "needs_turn_id": True,
-                "message": "Provide a `turn_id` (e.g. `pf-79bdd9e4-5171-4000-a6c2-67d4ce4dd0b3` or `FN5`) to inspect its trace, tool calls, and detection signals.",
+                "message": "Provide a `turn_id` (`01a1...` or `pf-...`) or `session_id` (`sess_...`) to inspect the full agentic turn.",
             }
     if _CLIENT.should_use_remote_mcp_gateway():
         return _CLIENT.call_remote_mcp_tool(
@@ -5166,12 +5180,12 @@ def defend_get_turn(
             {
                 "segment": "runtime_steps",
                 "select": ["turn_id", "step_index", "role", "tool_call_name", "model", "cost", "verdict_action", "timestamp"],
-                "where": [{"field": "turn_id", "op": "eq", "value": tid}],
+                "where": [{"field": "turn_id", "op": "eq", "value": tid or sid}],
                 "limit": 100,
             },
         )
     if _CLIENT.should_use_agent_config_gateway():
-        target = tid.lower()
+        target = (tid or sid).lower()
         matched = next(
             (
                 tr
@@ -5194,6 +5208,69 @@ def defend_get_turn(
             "iris_output": matched.get("falcon") if matched else None,
             "unredacted_interaction": matched.get("user_interaction_record") if matched else None,
         }
+    if sid:
+        tx = defend_get_session_transcript(session_id=sid, max_pages=5)
+        turns = tx.get("turns") or []
+        selected_turn = (
+            next((t for t in turns if str(t.get("turn_ref") or t.get("turn_id") or "") == tid), None)
+            if tid and not tid.startswith("sess_")
+            else next((t for t in turns if t.get("flagged")), turns[0] if turns else None)
+        )
+        events = (selected_turn or {}).get("events") or []
+        user_prompts = [
+            (e.get("body") or {}).get("text")
+            for e in events
+            if e.get("kind") == "message" and e.get("role") == "user" and (e.get("body") or {}).get("text")
+        ]
+        tool_calls_out = [
+            {
+                "seq": e.get("seq"),
+                "label": e.get("label"),
+                "tool": (e.get("refs") or {}).get("tool_ref") or (e.get("body") or {}).get("name"),
+                "model": (e.get("refs") or {}).get("model_ref"),
+                "command_or_input": (e.get("body") or {}).get("command") or (e.get("body") or {}).get("input") or e.get("body"),
+                "flagged": e.get("flagged"),
+                "findings": e.get("findings") or [],
+            }
+            for e in events
+            if e.get("kind") == "tool_call"
+        ]
+        tool_results_out = [
+            {
+                "seq": e.get("seq"),
+                "label": e.get("label"),
+                "output": (e.get("body") or {}).get("output") or (e.get("body") or {}).get("text") or e.get("body"),
+                "flagged": e.get("flagged"),
+                "findings": e.get("findings") or [],
+            }
+            for e in events
+            if e.get("kind") == "tool_result"
+        ]
+        assistant_responses = [
+            (e.get("body") or {}).get("text")
+            for e in events
+            if e.get("kind") == "message" and e.get("role") == "assistant" and (e.get("body") or {}).get("text")
+        ]
+        turn_findings = [
+            fn
+            for e in events
+            for fn in (e.get("findings") or [])
+        ]
+        return {
+            "session_id": sid,
+            "turn_ref": (selected_turn or {}).get("turn_ref"),
+            "turn_no": (selected_turn or {}).get("turn_no"),
+            "timestamp": (selected_turn or {}).get("timestamp"),
+            "flagged": (selected_turn or {}).get("flagged"),
+            "user_prompts": user_prompts,
+            "tool_calls": tool_calls_out,
+            "tool_results": tool_results_out,
+            "assistant_responses": assistant_responses,
+            "findings": turn_findings,
+            "turn": selected_turn,
+            "session_detail": tx.get("session_detail"),
+            "session_detections": tx.get("detections"),
+        }
     if app_id.strip():
         return _CLIENT.call_gateway_api(
             "POST", f"/api/v1/app/{app_id.strip()}/turn/{tid}", json_body={}
@@ -5205,7 +5282,10 @@ def defend_get_turn(
         return _CLIENT.call_portal_rpc("getIrisTurn", {"turnId": tid}, kind="query")
     if eng == "exchange_context":
         return _CLIENT.call_portal_rpc("exchangeContext", {"turnIds": [tid], "filters": {}}, kind="command")
-    return _CLIENT.call_portal_rpc("getArgusTurn", {"turnId": tid}, kind="query")
+    try:
+        return _CLIENT.call_portal_rpc("getArgusTurn", {"turnId": tid}, kind="query")
+    except Exception:  # noqa: BLE001
+        return _CLIENT.call_portal_rpc("exchangeContext", {"turnIds": [tid], "filters": {}}, kind="command")
 
 
 def defend_identities_and_users(
