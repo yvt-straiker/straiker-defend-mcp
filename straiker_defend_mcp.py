@@ -1789,7 +1789,15 @@ class StraikerDefendClient:
                 outer = json.loads(resp.read().decode("utf-8"))
 
             if outer.get("type") == "error":
-                raise RuntimeError(f"Portal RPC {rpc_id} error: {outer.get('error')}")
+                err_obj = outer.get("error") or {}
+                if (
+                    not force_refresh
+                    and isinstance(err_obj, dict)
+                    and err_obj.get("status") in (401, 403)
+                    and (self._refresh_token or self._oauth_refresh_token)
+                ):
+                    return _do_once(force_refresh=True)
+                raise RuntimeError(f"Portal RPC {rpc_id} error: {err_obj}")
             raw_data = outer.get("data")
             if raw_data is None:
                 return outer
@@ -1829,6 +1837,42 @@ class StraikerDefendClient:
                     f"Session expired on {self.portal_url} (Cognito 10-minute token expired). Click 'Sign in to Straiker' to refresh your session."
                 ) from exc
             raise RuntimeError(f"HTTP {exc.code} calling {rpc_id} on {self.portal_url}: {detail}") from exc
+
+    def call_portal_rpc_paginated(
+        self,
+        rpc_or_name: str,
+        payload: dict[str, Any] | None = None,
+        *,
+        kind: str = "command",
+        max_pages: int = 10,
+    ) -> Any:
+        """Auto-paginate SvelteKit `platformOverviewList*` / `list*` RPCs across `nextCursor` / `next_cursor` so all items across pages are returned."""
+        base_payload = dict(payload or {})
+        if base_payload.get("cursor"):
+            return self.call_portal_rpc(rpc_or_name, base_payload, kind=kind)
+        first = self.call_portal_rpc(rpc_or_name, base_payload, kind=kind)
+        if not isinstance(first, dict) or not isinstance(first.get("items"), list):
+            return first
+        all_items: list[Any] = list(first["items"])
+        nxt = first.get("nextCursor") or first.get("next_cursor")
+        pages = 1
+        seen_cursors: set[str] = set()
+        while isinstance(nxt, str) and nxt and nxt not in seen_cursors and pages < max(1, max_pages):
+            seen_cursors.add(nxt)
+            page_payload = {**base_payload, "cursor": nxt}
+            page = self.call_portal_rpc(rpc_or_name, page_payload, kind=kind)
+            pages += 1
+            if not isinstance(page, dict) or not isinstance(page.get("items"), list):
+                break
+            all_items.extend(page["items"])
+            nxt = page.get("nextCursor") or page.get("next_cursor")
+        merged = dict(first)
+        merged["items"] = all_items
+        merged["count"] = len(all_items)
+        merged["total"] = first.get("totalCount") or first.get("total") or len(all_items)
+        merged["pages_fetched"] = pages
+        merged["nextCursor"] = nxt if isinstance(nxt, str) and nxt else None
+        return merged
 
     # -- Public / S2S API Gateway Caller (`api.{env}.straiker.ai`) --
 
@@ -3999,7 +4043,7 @@ def defend_list_agents(
             "cursor": cursor.strip() or None,
         }
     )
-    return _CLIENT.call_portal_rpc("platformOverviewListAgents", payload, kind="command")
+    return _CLIENT.call_portal_rpc_paginated("platformOverviewListAgents", payload, kind="command")
 
 
 def defend_get_agent(
@@ -4246,9 +4290,30 @@ def defend_list_inventory(
         "devices": ("listDirectoryDevices", "query"),
         "shadow_apps": ("dashboardApplications", "query"),
     }
+    if k in {"mcp_and_tools", "mcp/tools"}:
+        bounds = _window_bounds(window)
+        mcps = _CLIENT.call_portal_rpc_paginated(
+            "platformOverviewListMcpServers",
+            _strip_none({**bounds, "q": query.strip() or None}),
+            kind="command",
+        )
+        tools_res = _CLIENT.call_portal_rpc_paginated(
+            "platformOverviewListTools",
+            _strip_none({**bounds, "group_by.tool": "none", "q": query.strip() or None}),
+            kind="command",
+        )
+        mcp_items = mcps.get("items") or [] if isinstance(mcps, dict) else []
+        tool_items = tools_res.get("items") or [] if isinstance(tools_res, dict) else []
+        return {
+            "mcp_servers_count": len(mcp_items),
+            "tools_count": len(tool_items),
+            "total": len(mcp_items) + len(tool_items),
+            "mcp_servers": mcps,
+            "tools": tools_res,
+        }
     if k not in rpc_by_kind:
         raise ValueError(
-            f"Unknown inventory kind {kind!r}; choose from {sorted([*rpc_by_kind, *app_scoped_rpcs, 'app_resources', 'app_layout'])}"
+            f"Unknown inventory kind {kind!r}; choose from {sorted([*rpc_by_kind, *app_scoped_rpcs, 'mcp_and_tools', 'app_resources', 'app_layout'])}"
         )
     rpc_name, transport = rpc_by_kind[k]
     bounds = _window_bounds(window)
@@ -4260,6 +4325,8 @@ def defend_list_inventory(
     elif k == "models":
         extra_group["group_by.model"] = "none"
     payload = _strip_none({**bounds, **extra_group, "q": query.strip() or None, "cursor": cursor.strip() or None})
+    if transport == "command":
+        return _CLIENT.call_portal_rpc_paginated(rpc_name, payload, kind=transport)
     return _CLIENT.call_portal_rpc(rpc_name, payload, kind=transport)
 
 
@@ -4532,7 +4599,7 @@ def defend_list_findings(
             "cursor": cursor or None,
         }
     )
-    portal_findings = _CLIENT.call_portal_rpc("platformOverviewListFindings", payload, kind="command")
+    portal_findings = _CLIENT.call_portal_rpc_paginated("platformOverviewListFindings", payload, kind="command")
     if resolved_agent and isinstance(portal_findings, dict):
         return {"resolved_agent": resolved_agent, **portal_findings}
     return portal_findings
@@ -4873,7 +4940,7 @@ def defend_list_sessions(
         payload["identity_id"] = [identity_id.strip()]
     if cursor.strip():
         payload["cursor"] = cursor.strip()
-    return _CLIENT.call_portal_rpc("platformOverviewListSessions", payload, kind="command")
+    return _CLIENT.call_portal_rpc_paginated("platformOverviewListSessions", payload, kind="command", max_pages=5)
 
 
 def defend_get_session_transcript(
@@ -5136,10 +5203,11 @@ def defend_identities_and_users(
         }
     bounds = _window_bounds(window)
     if v == "end_users":
-        return _CLIENT.call_portal_rpc(
+        return _CLIENT.call_portal_rpc_paginated(
             "platformOverviewListEndUsers",
             _strip_none({**bounds, "q": query.strip() or None, "cursor": cursor.strip() or None}),
             kind="command",
+            max_pages=5,
         )
     if v == "identity_detail" or uid:
         target_user = uid or "user"
@@ -5219,7 +5287,7 @@ def defend_identities_and_users(
             "roles": _CLIENT.call_portal_rpc("listTenantRoles", None, kind="query"),
         }
     return {
-        "end_users": _CLIENT.call_portal_rpc("platformOverviewListEndUsers", bounds, kind="command"),
+        "end_users": _CLIENT.call_portal_rpc_paginated("platformOverviewListEndUsers", bounds, kind="command", max_pages=5),
         "directory_sources": _CLIENT.call_portal_rpc("listDirectorySources", None, kind="query"),
         "device_sources": _CLIENT.call_portal_rpc("listDeviceSources", None, kind="query"),
     }
