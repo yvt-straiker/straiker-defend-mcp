@@ -782,7 +782,12 @@ class StraikerDefendClient:
                 self._oauth_access_token = ""
                 self._oauth_refresh_token = ""
                 self._user_email = ""
+                self._tenant_id = ""
                 self._sync_from_keychain(force=True)
+        explicit_cred_update = any(
+            x is not None and str(x).strip()
+            for x in (tenant_id, refresh_token, id_token, api_key, extra_cookie)
+        )
         if portal_url is not None:
             self._portal_url_override = portal_url.strip().rstrip("/")
         if api_url is not None:
@@ -801,7 +806,7 @@ class StraikerDefendClient:
             self._api_key = api_key.strip()
         if extra_cookie is not None:
             self._extra_cookie = extra_cookie.strip()
-        if self._refresh_token or self._id_token or self._oauth_access_token or self._tenant_id:
+        if explicit_cred_update and (self._refresh_token or self._id_token or self._oauth_access_token):
             self._save_to_keychain()
         return self.auth_summary(verify_remote=False)
 
