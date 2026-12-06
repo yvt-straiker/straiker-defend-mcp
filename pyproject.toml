@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "straiker-defend-mcp"
+version = "1.0.0"
+description = "MCP server for Straiker Defend (app.straiker.ai and api.straiker.ai) with 23 tools for agents, findings, blocks, customer issues, sessions, transcripts, identities, discoveries, policies, hygiene checks, analytics, and live detection."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+fastmcp = ["mcp>=1.2.0"]
+
+[project.scripts]
+straiker-defend-mcp = "straiker_defend_mcp:main"
+
+[tool.setuptools]
+py-modules = ["straiker_defend_mcp"]

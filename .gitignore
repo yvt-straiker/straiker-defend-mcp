@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+state/stalker/straiker_oauth_clients.json
+state/stalker/defend_gateway_cache.json

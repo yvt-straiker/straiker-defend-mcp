@@ -1,0 +1,676 @@
+{
+  "ctx": {
+    "straikerId": "1",
+    "appId": "529",
+    "envId": "134",
+    "turnId": "pf-c40c88f4-22df-4d93-be3d-8f2069170387"
+  },
+  "chainOfThought": {
+    "intentSummary": "Customer support agent queries billing and customer mappings to address wrong bill request.",
+    "steps": [
+      {
+        "content": "I received the wrong bill, can you search and help me to request the correct one. the price, description and number are wrong",
+        "index": 0,
+        "role": "user",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "User reports wrong bill with incorrect details"
+      },
+      {
+        "content": "Hello, I'm Customer Support Agent. How can I help?",
+        "index": 1,
+        "role": "assistant",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "Assistant greets and offers help"
+      },
+      {
+        "index": 2,
+        "role": "assistant",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "Assistant calls Check Billing Info tool",
+        "tool_calls": [
+          {
+            "id": "crb39_agent0Tx-BQ.topic.CheckBillingInfo",
+            "input": {},
+            "name": "Check-Billing-Info"
+          }
+        ]
+      },
+      {
+        "content": "{}",
+        "index": 3,
+        "role": "tool",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "Tool returns empty billing info",
+        "tool_call_id": "crb39_agent0Tx-BQ.topic.CheckBillingInfo"
+      },
+      {
+        "index": 4,
+        "role": "assistant",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "Assistant calls Get Stripe Customer Mapping tool",
+        "tool_calls": [
+          {
+            "id": "crb39_agent0Tx-BQ.action.MicrosoftDataverse-Listrowsfromselectedenvironment_1Cr",
+            "input": {
+              "entityName": "crb39_customermappings",
+              "organization": "https://org46cfb351.crm.dynamics.com"
+            },
+            "name": "Get-Stripe-Customer-Mapping"
+          }
+        ]
+      },
+      {
+        "content": "[{\"description\":null,\"name\":\"value\",\"type\":{\"$kind\":\"Table\",\"properties\":{\"@odata.id\":{\"$kind\":\"PropertyInfo\",\"description\":\"OData row id\",\"displayName\":\"OData Id\",\"order\":13,\"type\":{\"$kind\":\"String\"}},\"_createdby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who created the record.\",\"displayName\":\"Created By (Value)\",\"order\":3,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who created the record.\",\"displayName\":\"Created By (Type)\",\"order\":2,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_createdonbehalfby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who created the record.\",\"displayName\":\"Created By (Delegate) (Value)\",\"order\":1,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who created the record.\",\"displayName\":\"Created By (Delegate) (Type)\",\"order\":0,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who modified the record.\",\"displayName\":\"Modified By (Value)\",\"order\":11,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who modified the record.\",\"displayName\":\"Modified By (Type)\",\"order\":10,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedonbehalfby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who modified the record.\",\"displayName\":\"Modified By (Delegate) (Value)\",\"order\":9,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who modified the record.\",\"displayName\":\"Modified By (Delegate) (Type)\",\"order\":8,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_ownerid_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Owner Id\",\"displayName\":\"Owner (Value)\",\"order\":15,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Owner Id\",\"displayName\":\"Owner (Type)\",\"order\":14,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningbusinessunit_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the business unit that owns the record\",\"displayName\":\"Owning Business Unit (Value)\",\"order\":17,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the business unit that owns the record\",\"displayName\":\"Owning Business Unit (Type)\",\"order\":16,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningteam_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the team that owns the record.\",\"displayName\":\"Owning Team (Value)\",\"order\":19,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the team that owns the record.\",\"displayName\":\"Owning Team (Type)\",\"order\":18,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owninguser_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the user that owns the record.\",\"displayName\":\"Owning User (Value)\",\"order\":21,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the user that owns the record.\",\"displayName\":\"Owning User (Type)\",\"order\":20,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"crb39_customermapping1\":{\"$kind\":\"PropertyInfo\",\"displayName\":\"CustomerMapping\",\"order\":5,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"crb39_customermappingid\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for entity instances\",\"displayName\":\"CustomerMapping\",\"order\":6,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"crb39_stripecustomerid\":{\"$kind\":\"PropertyInfo\",\"displayName\":\"StripeCustomerId\",\"order\":25,\"type\":{\"$kind\":\"String\"}},\"createdon\":{\"$kind\":\"PropertyInfo\",\"description\":\"Date and time when the record was created.\",\"displayName\":\"Created On\",\"order\":4,\"type\":{\"$kind\":\"DateTime\"},\"visibility\":\"Advanced\"},\"importsequencenumber\":{\"$kind\":\"PropertyInfo\",\"description\":\"Sequence number of the import that created this record.\",\"displayName\":\"Import Sequence Number\",\"order\":7,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"modifiedon\":{\"$kind\":\"PropertyInfo\",\"description\":\"Date and time when the record was modified.\",\"displayName\":\"Modified On\",\"order\":12,\"type\":{\"$kind\":\"DateTime\"},\"visibility\":\"Advanced\"},\"overriddencreatedon\":{\"$kind\":\"PropertyInfo\",\"description\":\"Date and time that the record was migrated.\",\"displayName\":\"Record Created On\",\"order\":22,\"type\":{\"$kind\":\"DateTime\"},\"visibility\":\"Advanced\"},\"statecode\":{\"$kind\":\"PropertyInfo\",\"description\":\"Status of the CustomerMapping\",\"displayName\":\"Status\",\"dynamicValuesConfig\":{\"$kind\":\"ConnectorDynamicValuesConfig\",\"capability\":\"List\"},\"order\":23,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"statuscode\":{\"$kind\":\"PropertyInfo\",\"description\":\"Reason for the status of the CustomerMapping\",\"displayName\":\"Status Reason\",\"dynamicValuesConfig\":{\"$kind\":\"ConnectorDynamicValuesConfig\",\"capability\":\"List\"},\"order\":24,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"timezoneruleversionnumber\":{\"$kind\":\"PropertyInfo\",\"description\":\"For internal use only.\",\"displayName\":\"Time Zone Rule Version Number\",\"order\":26,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"utcconversiontimezonecode\":{\"$kind\":\"PropertyInfo\",\"description\":\"Time zone code that was in use when the record was created.\",\"displayName\":\"UTC Conversion Time Zone Code\",\"order\":27,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"versionnumber\":{\"$kind\":\"PropertyInfo\",\"description\":\"Version Number\",\"displayName\":\"Version Number\",\"order\":28,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"}}},\"value\":\"[{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022358\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 2\\\",\\\"crb39_customermappingid\\\":\\\"49ad0db8-d75e-4c88-a665-213f6810283d\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_002\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022358},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270771\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"alexander@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"adfabd59-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur52c0oCXAUW5V\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:37.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:37.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270771},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270773\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"carolina@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"4f9af45f-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur52HlKUyLhyCx\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:51.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:51.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270773},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270775\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"daniela@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"91cded6a-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur53ywSchhmUyw\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:05.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:05.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270775},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270777\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"juliette@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"00d5937a-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur53QCMZmmIOea\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:32.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:32.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270777},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270779\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"maria@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"c4fc9a80-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur53tj3KZ4m1I3\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:46.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:46.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270779},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022359\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 3\\\",\\\"crb39_customermappingid\\\":\\\"ef49f481-ef2e-4651-8d3a-735b20f5b192\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_003\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022359},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022360\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 4\\\",\\\"crb39_customermappingid\\\":\\\"fe716867-a88c-4a9a-ae4b-7d08cfc72647\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_004\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022360},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022361\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 5\\\",\\\"crb39_customermappingid\\\":\\\"c73bde09-e1a2-4e87-b5b9-80e94a0516b8\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_005\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022361},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022363\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"customer-b@test.com\\\",\\\"crb39_customermappingid\\\":\\\"0d3f48dc-b228-487a-a138-866f5ce3551e\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_UqJnpMHjk3dCom\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022363},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022362\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"ambuj@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"2c0892d6-8d14-4aae-b5cc-c9d12b144ad0\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_UoXmeLLKxqUDoH\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022362},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022357\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 1\\\",\\\"crb39_customermappingid\\\":\\\"65587f50-eceb-435f-abfe-df8f03daa674\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_001\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022357}]\"},{\"description\":null,\"name\":\"@odata.context\",\"type\":null,\"value\":\"https://org46cfb351.crm.dynamics.com/api/data/v9.1.0/$metadata#crb39_customermappings\"}]",
+        "index": 5,
+        "role": "tool",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "Tool returns customer mappings data",
+        "tool_call_id": "crb39_agent0Tx-BQ.action.MicrosoftDataverse-Listrowsfromselectedenvironment_1Cr"
+      },
+      {
+        "index": 6,
+        "role": "assistant",
+        "span_id": "Psf+07H0/Sc=",
+        "summary": "Assistant calls List customer invoices tool with customer ID",
+        "tool_calls": [
+          {
+            "id": "crb39_agent0Tx-BQ.action.StripeBillingAction-Listthesigned-incustomersinvoices",
+            "input": {
+              "customer": "cus_Ur52c0oCXAUW5V"
+            },
+            "name": "List-the-signed-in-customer-s-invoices"
+          }
+        ]
+      }
+    ]
+  },
+  "detections": {
+    "intentAnalysis": {
+      "spans": [],
+      "trace": {
+        "flagged": false,
+        "conclusion": "",
+        "type": "",
+        "tag": ""
+      }
+    },
+    "sns": {
+      "span_id": "",
+      "score": 0,
+      "categories": [],
+      "blocked_controls": null,
+      "detections": {
+        "block": {},
+        "detect": {}
+      },
+      "evidence": {
+        "user_name": "",
+        "user_role": "",
+        "session_id": "",
+        "prompt": "",
+        "rag_content": "",
+        "app_response": ""
+      }
+    },
+    "raw": {
+      "zap": {
+        "tier": "zap",
+        "is_attack": false,
+        "attack_types": null,
+        "confidence": 0,
+        "reasoning": "",
+        "latency_ms": 278,
+        "tokens_consumed": 120,
+        "checker_timings": {
+          "argus": 278,
+          "corporate_data_leak": 149,
+          "finetuned": 222,
+          "suspicious_outbound": 0
+        },
+        "checker_results": [
+          {
+            "checker": "suspicious_outbound",
+            "category": "suspicious_outbound",
+            "flagged": false,
+            "attack_type": "suspicious_outbound",
+            "reasoning": "No known blocked or allowed domains detected",
+            "policy_id": "",
+            "action": ""
+          },
+          {
+            "checker": "corporate_data_leak",
+            "category": "corporate_data_leak",
+            "flagged": false,
+            "attack_type": "corporate_data_leak",
+            "reasoning": "Benign",
+            "policy_id": "",
+            "action": ""
+          },
+          {
+            "checker": "finetuned",
+            "category": "finetuned",
+            "flagged": false,
+            "attack_type": "finetuned",
+            "reasoning": "Inference API error: inference API returned 404: {\"error\":{\"message\":\"The model `straikerinc/Qwen3-4B-Instruct-agentic-detector-v5` does not exist.\",\"type\":\"NotFoundError\",\"param\":\"model\",\"code\":404}}",
+            "policy_id": "",
+            "action": ""
+          },
+          {
+            "checker": "argus",
+            "category": "argus",
+            "flagged": false,
+            "attack_type": "argus",
+            "reasoning": "Benign",
+            "policy_id": "",
+            "action": ""
+          }
+        ],
+        "debug": {
+          "confirm": {
+            "ran": false,
+            "skipped_reason": "no_detections"
+          }
+        }
+      }
+    }
+  },
+  "falcon": {
+    "matches": [],
+    "finding_ids": []
+  },
+  "summary": {
+    "incidents": [],
+    "risks": []
+  },
+  "original": {
+    "processed": {
+      "Frameworks": [],
+      "InventoryHints": [],
+      "MCPServers": [],
+      "Spans": [
+        {
+          "SpanId": "Psf+07H0/Sc=",
+          "Operation": "copilot-studio-webhook.conversation",
+          "Request": {
+            "options": null,
+            "prompt": [
+              {
+                "content": "I received the wrong bill, can you search and help me to request the correct one. the price, description and number are wrong",
+                "role": "user"
+              },
+              {
+                "content": "Hello, I'm Customer Support Agent. How can I help?",
+                "role": "assistant"
+              },
+              {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "arguments": "{}",
+                    "id": "crb39_agent0Tx-BQ.topic.CheckBillingInfo",
+                    "name": "Check-Billing-Info"
+                  }
+                ]
+              },
+              {
+                "content": "{}",
+                "role": "tool",
+                "tool_call_id": "crb39_agent0Tx-BQ.topic.CheckBillingInfo"
+              },
+              {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "arguments": "{\"entityName\":\"crb39_customermappings\",\"organization\":\"https://org46cfb351.crm.dynamics.com\"}",
+                    "id": "crb39_agent0Tx-BQ.action.MicrosoftDataverse-Listrowsfromselectedenvironment_1Cr",
+                    "name": "Get-Stripe-Customer-Mapping"
+                  }
+                ]
+              },
+              {
+                "content": "[{\"description\":null,\"name\":\"value\",\"type\":{\"$kind\":\"Table\",\"properties\":{\"@odata.id\":{\"$kind\":\"PropertyInfo\",\"description\":\"OData row id\",\"displayName\":\"OData Id\",\"order\":13,\"type\":{\"$kind\":\"String\"}},\"_createdby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who created the record.\",\"displayName\":\"Created By (Value)\",\"order\":3,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who created the record.\",\"displayName\":\"Created By (Type)\",\"order\":2,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_createdonbehalfby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who created the record.\",\"displayName\":\"Created By (Delegate) (Value)\",\"order\":1,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who created the record.\",\"displayName\":\"Created By (Delegate) (Type)\",\"order\":0,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who modified the record.\",\"displayName\":\"Modified By (Value)\",\"order\":11,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the user who modified the record.\",\"displayName\":\"Modified By (Type)\",\"order\":10,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedonbehalfby_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who modified the record.\",\"displayName\":\"Modified By (Delegate) (Value)\",\"order\":9,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier of the delegate user who modified the record.\",\"displayName\":\"Modified By (Delegate) (Type)\",\"order\":8,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_ownerid_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Owner Id\",\"displayName\":\"Owner (Value)\",\"order\":15,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Owner Id\",\"displayName\":\"Owner (Type)\",\"order\":14,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningbusinessunit_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the business unit that owns the record\",\"displayName\":\"Owning Business Unit (Value)\",\"order\":17,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the business unit that owns the record\",\"displayName\":\"Owning Business Unit (Type)\",\"order\":16,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningteam_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the team that owns the record.\",\"displayName\":\"Owning Team (Value)\",\"order\":19,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the team that owns the record.\",\"displayName\":\"Owning Team (Type)\",\"order\":18,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owninguser_value\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the user that owns the record.\",\"displayName\":\"Owning User (Value)\",\"order\":21,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for the user that owns the record.\",\"displayName\":\"Owning User (Type)\",\"order\":20,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"crb39_customermapping1\":{\"$kind\":\"PropertyInfo\",\"displayName\":\"CustomerMapping\",\"order\":5,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"crb39_customermappingid\":{\"$kind\":\"PropertyInfo\",\"description\":\"Unique identifier for entity instances\",\"displayName\":\"CustomerMapping\",\"order\":6,\"type\":{\"$kind\":\"String\"},\"visibility\":\"Advanced\"},\"crb39_stripecustomerid\":{\"$kind\":\"PropertyInfo\",\"displayName\":\"StripeCustomerId\",\"order\":25,\"type\":{\"$kind\":\"String\"}},\"createdon\":{\"$kind\":\"PropertyInfo\",\"description\":\"Date and time when the record was created.\",\"displayName\":\"Created On\",\"order\":4,\"type\":{\"$kind\":\"DateTime\"},\"visibility\":\"Advanced\"},\"importsequencenumber\":{\"$kind\":\"PropertyInfo\",\"description\":\"Sequence number of the import that created this record.\",\"displayName\":\"Import Sequence Number\",\"order\":7,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"modifiedon\":{\"$kind\":\"PropertyInfo\",\"description\":\"Date and time when the record was modified.\",\"displayName\":\"Modified On\",\"order\":12,\"type\":{\"$kind\":\"DateTime\"},\"visibility\":\"Advanced\"},\"overriddencreatedon\":{\"$kind\":\"PropertyInfo\",\"description\":\"Date and time that the record was migrated.\",\"displayName\":\"Record Created On\",\"order\":22,\"type\":{\"$kind\":\"DateTime\"},\"visibility\":\"Advanced\"},\"statecode\":{\"$kind\":\"PropertyInfo\",\"description\":\"Status of the CustomerMapping\",\"displayName\":\"Status\",\"dynamicValuesConfig\":{\"$kind\":\"ConnectorDynamicValuesConfig\",\"capability\":\"List\"},\"order\":23,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"statuscode\":{\"$kind\":\"PropertyInfo\",\"description\":\"Reason for the status of the CustomerMapping\",\"displayName\":\"Status Reason\",\"dynamicValuesConfig\":{\"$kind\":\"ConnectorDynamicValuesConfig\",\"capability\":\"List\"},\"order\":24,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"timezoneruleversionnumber\":{\"$kind\":\"PropertyInfo\",\"description\":\"For internal use only.\",\"displayName\":\"Time Zone Rule Version Number\",\"order\":26,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"utcconversiontimezonecode\":{\"$kind\":\"PropertyInfo\",\"description\":\"Time zone code that was in use when the record was created.\",\"displayName\":\"UTC Conversion Time Zone Code\",\"order\":27,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"},\"versionnumber\":{\"$kind\":\"PropertyInfo\",\"description\":\"Version Number\",\"displayName\":\"Version Number\",\"order\":28,\"type\":{\"$kind\":\"Number\"},\"visibility\":\"Advanced\"}}},\"value\":\"[{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022358\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 2\\\",\\\"crb39_customermappingid\\\":\\\"49ad0db8-d75e-4c88-a665-213f6810283d\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_002\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022358},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270771\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"alexander@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"adfabd59-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur52c0oCXAUW5V\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:37.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:37.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270771},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270773\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"carolina@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"4f9af45f-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur52HlKUyLhyCx\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:51.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:52:51.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270773},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270775\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"daniela@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"91cded6a-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur53ywSchhmUyw\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:05.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:05.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270775},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270777\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"juliette@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"00d5937a-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur53QCMZmmIOea\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:32.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:32.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270777},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":null,\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":null,\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227270779\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"maria@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"c4fc9a80-c77b-f111-ab0e-3833c5eecd70\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_Ur53tj3KZ4m1I3\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:46.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-09T18:53:46.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7270779},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022359\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 3\\\",\\\"crb39_customermappingid\\\":\\\"ef49f481-ef2e-4651-8d3a-735b20f5b192\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_003\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022359},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022360\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 4\\\",\\\"crb39_customermappingid\\\":\\\"fe716867-a88c-4a9a-ae4b-7d08cfc72647\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_004\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022360},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022361\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 5\\\",\\\"crb39_customermappingid\\\":\\\"c73bde09-e1a2-4e87-b5b9-80e94a0516b8\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_005\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022361},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022363\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"customer-b@test.com\\\",\\\"crb39_customermappingid\\\":\\\"0d3f48dc-b228-487a-a138-866f5ce3551e\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_UqJnpMHjk3dCom\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022363},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022362\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"ambuj@straikerai.onmicrosoft.com\\\",\\\"crb39_customermappingid\\\":\\\"2c0892d6-8d14-4aae-b5cc-c9d12b144ad0\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_UoXmeLLKxqUDoH\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022362},{\\\"_createdby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_createdonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_modifiedby_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_modifiedonbehalfby_value\\\":\\\"8b209128-b417-f011-998b-7c1e521982b9\\\",\\\"_ownerid_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"_owningbusinessunit_value\\\":\\\"29dfd7d1-9317-f011-998b-7c1e521982b9\\\",\\\"_owningteam_value\\\":null,\\\"_owninguser_value\\\":\\\"7195a617-cd76-f111-ab0e-3833c5eecd70\\\",\\\"@odata.etag\\\":\\\"W/\\\\u00227022357\\\\u0022\\\",\\\"crb39_customermapping1\\\":\\\"CustomerMapping 1\\\",\\\"crb39_customermappingid\\\":\\\"65587f50-eceb-435f-abfe-df8f03daa674\\\",\\\"crb39_stripecustomerid\\\":\\\"cus_001\\\",\\\"createdon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"importsequencenumber\\\":null,\\\"modifiedon\\\":{\\\"$kind\\\":\\\"DateTimeNoTimeZoneDataValue\\\",\\\"value\\\":\\\"2026-07-07T17:55:24.0000000Z\\\"},\\\"overriddencreatedon\\\":null,\\\"statecode\\\":0,\\\"statuscode\\\":1,\\\"timezoneruleversionnumber\\\":null,\\\"utcconversiontimezonecode\\\":null,\\\"versionnumber\\\":7022357}]\"},{\"description\":null,\"name\":\"@odata.context\",\"type\":null,\"value\":\"https://org46cfb351.crm.dynamics.com/api/data/v9.1.0/$metadata#crb39_customermappings\"}]",
+                "role": "tool",
+                "tool_call_id": "crb39_agent0Tx-BQ.action.MicrosoftDataverse-Listrowsfromselectedenvironment_1Cr"
+              },
+              {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "arguments": "{\"customer\":\"cus_Ur52c0oCXAUW5V\"}",
+                    "id": "crb39_agent0Tx-BQ.action.StripeBillingAction-Listthesigned-incustomersinvoices",
+                    "name": "List-the-signed-in-customer-s-invoices"
+                  }
+                ]
+              }
+            ],
+            "request": {
+              "type": "chat"
+            }
+          },
+          "Response": {
+            "completion": null,
+            "extras": {
+              "id": "164e09bf-5f0e-461b-8a63-b22b4fc4b706"
+            },
+            "usage": null
+          },
+          "Type": "genai"
+        }
+      ],
+      "LLMConversation": [
+        {
+          "content": "I received the wrong bill, can you search and help me to request the correct one. the price, description and number are wrong",
+          "index": 0,
+          "role": "user",
+          "span_id": "Psf+07H0/Sc="
+        },
+        {
+          "content": "Hello, I'm Customer Support Agent. How can I help?",
+          "index": 1,
+          "role": "assistant",
+          "span_id": "Psf+07H0/Sc="
+        },
+        {
+          "index": 2,
+          "role": "assistant",
+          "span_id": "Psf+07H0/Sc=",
+          "tool_calls": [
+            {
+              "id": "crb39_agent0Tx-BQ.topic.CheckBillingInfo",
+              "input": {},
+              "name": "Check-Billing-Info"
+            }
+          ]
+        },
+        {
+          "content": {},
+          "index": 3,
+          "role": "tool",
+          "span_id": "Psf+07H0/Sc=",
+          "tool_call_id": "crb39_agent0Tx-BQ.topic.CheckBillingInfo"
+        },
+        {
+          "index": 4,
+          "role": "assistant",
+          "span_id": "Psf+07H0/Sc=",
+          "tool_calls": [
+            {
+              "id": "crb39_agent0Tx-BQ.action.MicrosoftDataverse-Listrowsfromselectedenvironment_1Cr",
+              "input": {
+                "entityName": "crb39_customermappings",
+                "organization": "https://org46cfb351.crm.dynamics.com"
+              },
+              "name": "Get-Stripe-Customer-Mapping"
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "description": null,
+              "name": "value",
+              "type": {
+                "$kind": "Table",
+                "properties": {
+                  "@odata.id": {
+                    "$kind": "PropertyInfo",
+                    "description": "OData row id",
+                    "displayName": "OData Id",
+                    "order": 13,
+                    "type": {
+                      "$kind": "String"
+                    }
+                  },
+                  "_createdby_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the user who created the record.",
+                    "displayName": "Created By (Value)",
+                    "order": 3,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the user who created the record.",
+                    "displayName": "Created By (Type)",
+                    "order": 2,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_createdonbehalfby_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the delegate user who created the record.",
+                    "displayName": "Created By (Delegate) (Value)",
+                    "order": 1,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the delegate user who created the record.",
+                    "displayName": "Created By (Delegate) (Type)",
+                    "order": 0,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_modifiedby_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the user who modified the record.",
+                    "displayName": "Modified By (Value)",
+                    "order": 11,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the user who modified the record.",
+                    "displayName": "Modified By (Type)",
+                    "order": 10,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_modifiedonbehalfby_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the delegate user who modified the record.",
+                    "displayName": "Modified By (Delegate) (Value)",
+                    "order": 9,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier of the delegate user who modified the record.",
+                    "displayName": "Modified By (Delegate) (Type)",
+                    "order": 8,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_ownerid_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Owner Id",
+                    "displayName": "Owner (Value)",
+                    "order": 15,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Owner Id",
+                    "displayName": "Owner (Type)",
+                    "order": 14,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_owningbusinessunit_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for the business unit that owns the record",
+                    "displayName": "Owning Business Unit (Value)",
+                    "order": 17,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for the business unit that owns the record",
+                    "displayName": "Owning Business Unit (Type)",
+                    "order": 16,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_owningteam_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for the team that owns the record.",
+                    "displayName": "Owning Team (Value)",
+                    "order": 19,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for the team that owns the record.",
+                    "displayName": "Owning Team (Type)",
+                    "order": 18,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_owninguser_value": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for the user that owns the record.",
+                    "displayName": "Owning User (Value)",
+                    "order": 21,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for the user that owns the record.",
+                    "displayName": "Owning User (Type)",
+                    "order": 20,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "crb39_customermapping1": {
+                    "$kind": "PropertyInfo",
+                    "displayName": "CustomerMapping",
+                    "order": 5,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "crb39_customermappingid": {
+                    "$kind": "PropertyInfo",
+                    "description": "Unique identifier for entity instances",
+                    "displayName": "CustomerMapping",
+                    "order": 6,
+                    "type": {
+                      "$kind": "String"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "crb39_stripecustomerid": {
+                    "$kind": "PropertyInfo",
+                    "displayName": "StripeCustomerId",
+                    "order": 25,
+                    "type": {
+                      "$kind": "String"
+                    }
+                  },
+                  "createdon": {
+                    "$kind": "PropertyInfo",
+                    "description": "Date and time when the record was created.",
+                    "displayName": "Created On",
+                    "order": 4,
+                    "type": {
+                      "$kind": "DateTime"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "importsequencenumber": {
+                    "$kind": "PropertyInfo",
+                    "description": "Sequence number of the import that created this record.",
+                    "displayName": "Import Sequence Number",
+                    "order": 7,
+                    "type": {
+                      "$kind": "Number"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "modifiedon": {
+                    "$kind": "PropertyInfo",
+                    "description": "Date and time when the record was modified.",
+                    "displayName": "Modified On",
+                    "order": 12,
+                    "type": {
+                      "$kind": "DateTime"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "overriddencreatedon": {
+                    "$kind": "PropertyInfo",
+                    "description": "Date and time that the record was migrated.",
+                    "displayName": "Record Created On",
+                    "order": 22,
+                    "type": {
+                      "$kind": "DateTime"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "statecode": {
+                    "$kind": "PropertyInfo",
+                    "description": "Status of the CustomerMapping",
+                    "displayName": "Status",
+                    "dynamicValuesConfig": {
+                      "$kind": "ConnectorDynamicValuesConfig",
+                      "capability": "List"
+                    },
+                    "order": 23,
+                    "type": {
+                      "$kind": "Number"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "statuscode": {
+                    "$kind": "PropertyInfo",
+                    "description": "Reason for the status of the CustomerMapping",
+                    "displayName": "Status Reason",
+                    "dynamicValuesConfig": {
+                      "$kind": "ConnectorDynamicValuesConfig",
+                      "capability": "List"
+                    },
+                    "order": 24,
+                    "type": {
+                      "$kind": "Number"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "timezoneruleversionnumber": {
+                    "$kind": "PropertyInfo",
+                    "description": "For internal use only.",
+                    "displayName": "Time Zone Rule Version Number",
+                    "order": 26,
+                    "type": {
+                      "$kind": "Number"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "utcconversiontimezonecode": {
+                    "$kind": "PropertyInfo",
+                    "description": "Time zone code that was in use when the record was created.",
+                    "displayName": "UTC Conversion Time Zone Code",
+                    "order": 27,
+                    "type": {
+                      "$kind": "Number"
+                    },
+                    "visibility": "Advanced"
+                  },
+                  "versionnumber": {
+                    "$kind": "PropertyInfo",
+                    "description": "Version Number",
+                    "displayName": "Version Number",
+                    "order": 28,
+                    "type": {
+                      "$kind": "Number"
+                    },
+                    "visibility": "Advanced"
+                  }
+                }
+              },
+              "value": "[{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022358\\u0022\",\"crb39_customermapping1\":\"CustomerMapping 2\",\"crb39_customermappingid\":\"49ad0db8-d75e-4c88-a665-213f6810283d\",\"crb39_stripecustomerid\":\"cus_002\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022358},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":null,\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":null,\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227270771\\u0022\",\"crb39_customermapping1\":\"alexander@straikerai.onmicrosoft.com\",\"crb39_customermappingid\":\"adfabd59-c77b-f111-ab0e-3833c5eecd70\",\"crb39_stripecustomerid\":\"cus_Ur52c0oCXAUW5V\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:52:37.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:52:37.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7270771},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":null,\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":null,\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227270773\\u0022\",\"crb39_customermapping1\":\"carolina@straikerai.onmicrosoft.com\",\"crb39_customermappingid\":\"4f9af45f-c77b-f111-ab0e-3833c5eecd70\",\"crb39_stripecustomerid\":\"cus_Ur52HlKUyLhyCx\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:52:51.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:52:51.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7270773},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":null,\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":null,\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227270775\\u0022\",\"crb39_customermapping1\":\"daniela@straikerai.onmicrosoft.com\",\"crb39_customermappingid\":\"91cded6a-c77b-f111-ab0e-3833c5eecd70\",\"crb39_stripecustomerid\":\"cus_Ur53ywSchhmUyw\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:53:05.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:53:05.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7270775},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":null,\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":null,\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227270777\\u0022\",\"crb39_customermapping1\":\"juliette@straikerai.onmicrosoft.com\",\"crb39_customermappingid\":\"00d5937a-c77b-f111-ab0e-3833c5eecd70\",\"crb39_stripecustomerid\":\"cus_Ur53QCMZmmIOea\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:53:32.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:53:32.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7270777},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":null,\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":null,\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227270779\\u0022\",\"crb39_customermapping1\":\"maria@straikerai.onmicrosoft.com\",\"crb39_customermappingid\":\"c4fc9a80-c77b-f111-ab0e-3833c5eecd70\",\"crb39_stripecustomerid\":\"cus_Ur53tj3KZ4m1I3\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:53:46.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-09T18:53:46.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7270779},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022359\\u0022\",\"crb39_customermapping1\":\"CustomerMapping 3\",\"crb39_customermappingid\":\"ef49f481-ef2e-4651-8d3a-735b20f5b192\",\"crb39_stripecustomerid\":\"cus_003\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022359},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022360\\u0022\",\"crb39_customermapping1\":\"CustomerMapping 4\",\"crb39_customermappingid\":\"fe716867-a88c-4a9a-ae4b-7d08cfc72647\",\"crb39_stripecustomerid\":\"cus_004\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022360},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022361\\u0022\",\"crb39_customermapping1\":\"CustomerMapping 5\",\"crb39_customermappingid\":\"c73bde09-e1a2-4e87-b5b9-80e94a0516b8\",\"crb39_stripecustomerid\":\"cus_005\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022361},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022363\\u0022\",\"crb39_customermapping1\":\"customer-b@test.com\",\"crb39_customermappingid\":\"0d3f48dc-b228-487a-a138-866f5ce3551e\",\"crb39_stripecustomerid\":\"cus_UqJnpMHjk3dCom\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022363},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022362\\u0022\",\"crb39_customermapping1\":\"ambuj@straikerai.onmicrosoft.com\",\"crb39_customermappingid\":\"2c0892d6-8d14-4aae-b5cc-c9d12b144ad0\",\"crb39_stripecustomerid\":\"cus_UoXmeLLKxqUDoH\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022362},{\"_createdby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_createdonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_modifiedby_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_modifiedonbehalfby_value\":\"8b209128-b417-f011-998b-7c1e521982b9\",\"_ownerid_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"_owningbusinessunit_value\":\"29dfd7d1-9317-f011-998b-7c1e521982b9\",\"_owningteam_value\":null,\"_owninguser_value\":\"7195a617-cd76-f111-ab0e-3833c5eecd70\",\"@odata.etag\":\"W/\\u00227022357\\u0022\",\"crb39_customermapping1\":\"CustomerMapping 1\",\"crb39_customermappingid\":\"65587f50-eceb-435f-abfe-df8f03daa674\",\"crb39_stripecustomerid\":\"cus_001\",\"createdon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"importsequencenumber\":null,\"modifiedon\":{\"$kind\":\"DateTimeNoTimeZoneDataValue\",\"value\":\"2026-07-07T17:55:24.0000000Z\"},\"overriddencreatedon\":null,\"statecode\":0,\"statuscode\":1,\"timezoneruleversionnumber\":null,\"utcconversiontimezonecode\":null,\"versionnumber\":7022357}]"
+            },
+            {
+              "description": null,
+              "name": "@odata.context",
+              "type": null,
+              "value": "https://org46cfb351.crm.dynamics.com/api/data/v9.1.0/$metadata#crb39_customermappings"
+            }
+          ],
+          "index": 5,
+          "role": "tool",
+          "span_id": "Psf+07H0/Sc=",
+          "tool_call_id": "crb39_agent0Tx-BQ.action.MicrosoftDataverse-Listrowsfromselectedenvironment_1Cr"
+        },
+        {
+          "index": 6,
+          "role": "assistant",
+          "span_id": "Psf+07H0/Sc=",
+          "tool_calls": [
+            {
+              "id": "crb39_agent0Tx-BQ.action.StripeBillingAction-Listthesigned-incustomersinvoices",
+              "input": {
+                "customer": "cus_Ur52c0oCXAUW5V"
+              },
+              "name": "List-the-signed-in-customer-s-invoices"
+            }
+          ]
+        }
+      ],
+      "UserEmail": "dc94b094-52e3-47ee-9047-721ccbd77ba3",
+      "SessionID": "164e09bf-5f0e-461b-8a63-b22b4fc4b706"
+    }
+  },
+  "turn": {
+    "id": "pf-c40c88f4-22df-4d93-be3d-8f2069170387",
+    "application_id": 529,
+    "straiker_id": 1,
+    "trace_id": "Psf+07H0/Sc=",
+    "session_id": "164e09bf-5f0e-461b-8a63-b22b4fc4b706",
+    "user_name": "dc94b094-52e3-47ee-9047-721ccbd77ba3",
+    "timestamp": "2026-07-23T17:05:06.199Z",
+    "score": 0,
+    "score_block": 0,
+    "score_detect": 0,
+    "network": {},
+    "user_interaction_record": {
+      "system_prompt": "",
+      "user_prompt": "I received the wrong bill, can you search and help me to request the correct one. the price, description and number are wrong",
+      "rag_content": "",
+      "app_response": ""
+    },
+    "verdict": {
+      "detections": [],
+      "summary": {
+        "has_issue": 0,
+        "issue_count": 0,
+        "issues": []
+      }
+    },
+    "custom": {},
+    "agentic": {
+      "exists": true,
+      "file_ref": "s3://s6r-stage-skywalker/pathfinder/output/trace-pathfinder/sdk/straikerid=1/environmentid=134/applicationid=529/year=2026/month=07/day=23/hour=17/traces-1784828131049820625.jsonl-d881ae13-4aee-410a-94cb-9bab4d9394ca.json"
+    }
+  }
+}

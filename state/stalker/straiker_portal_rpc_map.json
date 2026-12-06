@@ -1,0 +1,4130 @@
+{
+  "portal_url": "https://app.stage.straiker.ai",
+  "updated_at": "2026-12-06T18:11:05.934192+00:00",
+  "rpcs": {
+    "current": {
+      "rpc": "14tfkah/current",
+      "kind": "query"
+    },
+    "session_check": {
+      "rpc": "14tfkah/session_check",
+      "kind": "query"
+    },
+    "platformOverviewGetInsightsOverview": {
+      "rpc": "e6j9sd/platformOverviewGetInsightsOverview",
+      "kind": "command"
+    },
+    "platformOverviewGetInsightsFlow": {
+      "rpc": "e6j9sd/platformOverviewGetInsightsFlow",
+      "kind": "command"
+    },
+    "platformOverviewGetFacets": {
+      "rpc": "e6j9sd/platformOverviewGetFacets",
+      "kind": "command"
+    },
+    "platformOverviewGetInventoryTabCounts": {
+      "rpc": "1chisya/platformOverviewGetInventoryTabCounts",
+      "kind": "command"
+    },
+    "platformOverviewListFindings": {
+      "rpc": "e6j9sd/platformOverviewListFindings",
+      "kind": "command"
+    },
+    "getInsightsOverview": {
+      "rpc": "e6j9sd/getInsightsOverview",
+      "kind": "query"
+    },
+    "getInsightsTimeseries": {
+      "rpc": "e6j9sd/getInsightsTimeseries",
+      "kind": "query"
+    },
+    "listFindings": {
+      "rpc": "e6j9sd/listFindings",
+      "kind": "query"
+    },
+    "getDefendInventoryFacets": {
+      "rpc": "e6j9sd/getDefendInventoryFacets",
+      "kind": "query"
+    },
+    "platformOverviewListAgents": {
+      "rpc": "1chisya/platformOverviewListAgents",
+      "kind": "command"
+    },
+    "platformOverviewListMcpServers": {
+      "rpc": "1chisya/platformOverviewListMcpServers",
+      "kind": "command"
+    },
+    "platformOverviewListTools": {
+      "rpc": "1chisya/platformOverviewListTools",
+      "kind": "command"
+    },
+    "platformOverviewListSkills": {
+      "rpc": "1chisya/platformOverviewListSkills",
+      "kind": "command"
+    },
+    "platformOverviewListModels": {
+      "rpc": "1chisya/platformOverviewListModels",
+      "kind": "command"
+    },
+    "platformOverviewListEndUsers": {
+      "rpc": "1chisya/platformOverviewListEndUsers",
+      "kind": "command"
+    },
+    "platformOverviewToolCountsByServer": {
+      "rpc": "1chisya/platformOverviewToolCountsByServer",
+      "kind": "command"
+    },
+    "listAgents": {
+      "rpc": "1chisya/listAgents",
+      "kind": "query"
+    },
+    "listMcpServers": {
+      "rpc": "1chisya/listMcpServers",
+      "kind": "query"
+    },
+    "listTools": {
+      "rpc": "1chisya/listTools",
+      "kind": "query"
+    },
+    "listSkills": {
+      "rpc": "1chisya/listSkills",
+      "kind": "query"
+    },
+    "listModels": {
+      "rpc": "1chisya/listModels",
+      "kind": "query"
+    },
+    "listEndUsers": {
+      "rpc": "1chisya/listEndUsers",
+      "kind": "query"
+    },
+    "listSaasDestinations": {
+      "rpc": "1chisya/listSaasDestinations",
+      "kind": "query"
+    },
+    "getAgent": {
+      "rpc": "1chisya/getAgent",
+      "kind": "batch"
+    },
+    "getAgentDetail": {
+      "rpc": "1chisya/getAgentDetail",
+      "kind": "query"
+    },
+    "getBlastRadius": {
+      "rpc": "1chisya/getBlastRadius",
+      "kind": "query"
+    },
+    "getMcpServer": {
+      "rpc": "1chisya/getMcpServer",
+      "kind": "batch"
+    },
+    "getTool": {
+      "rpc": "1chisya/getTool",
+      "kind": "batch"
+    },
+    "getSkill": {
+      "rpc": "1chisya/getSkill",
+      "kind": "batch"
+    },
+    "getModel": {
+      "rpc": "1chisya/getModel",
+      "kind": "batch"
+    },
+    "getIdentity": {
+      "rpc": "1chisya/getIdentity",
+      "kind": "batch"
+    },
+    "updateAgentTags": {
+      "rpc": "1chisya/updateAgentTags",
+      "kind": "command"
+    },
+    "updateMcpServerTags": {
+      "rpc": "1chisya/updateMcpServerTags",
+      "kind": "command"
+    },
+    "updateToolTags": {
+      "rpc": "1chisya/updateToolTags",
+      "kind": "command"
+    },
+    "platformOverviewListSessions": {
+      "rpc": "1gllxat/platformOverviewListSessions",
+      "kind": "command"
+    },
+    "listSessions": {
+      "rpc": "1gllxat/listSessions",
+      "kind": "query"
+    },
+    "getSessionDetail": {
+      "rpc": "1gllxat/getSessionDetail",
+      "kind": "query"
+    },
+    "getSessionDetections": {
+      "rpc": "1gllxat/getSessionDetections",
+      "kind": "query"
+    },
+    "getSessionTranscript": {
+      "rpc": "1gllxat/getSessionTranscript",
+      "kind": "query"
+    },
+    "getFinding": {
+      "rpc": "1gllxat/getFinding",
+      "kind": "query"
+    },
+    "getFindingInWindow": {
+      "rpc": "1gllxat/getFindingInWindow",
+      "kind": "query"
+    },
+    "getArgusTurn": {
+      "rpc": "1g8yx5y/getArgusTurn",
+      "kind": "query"
+    },
+    "getIrisTurn": {
+      "rpc": "1g8yx5y/getIrisTurn",
+      "kind": "query"
+    },
+    "getUnredactedInteraction": {
+      "rpc": "1g8yx5y/getUnredactedInteraction",
+      "kind": "query"
+    },
+    "downloadTurns": {
+      "rpc": "1g8yx5y/downloadTurns",
+      "kind": "command"
+    },
+    "flagFinding": {
+      "rpc": "1kx3dx2/flag",
+      "kind": "command"
+    },
+    "unflagFinding": {
+      "rpc": "1kx3dx2/unflag",
+      "kind": "command"
+    },
+    "disputeFinding": {
+      "rpc": "1kx3dx2/dispute",
+      "kind": "command"
+    },
+    "undisputeFinding": {
+      "rpc": "1kx3dx2/undispute",
+      "kind": "command"
+    },
+    "resolveFinding": {
+      "rpc": "1kx3dx2/resolve",
+      "kind": "command"
+    },
+    "listPolicies": {
+      "rpc": "52gflg/listPolicies",
+      "kind": "query"
+    },
+    "getPolicy": {
+      "rpc": "52gflg/getPolicy",
+      "kind": "query"
+    },
+    "getPolicyDefinitions": {
+      "rpc": "52gflg/getPolicyDefinitions",
+      "kind": "query"
+    },
+    "getPolicyFindings": {
+      "rpc": "52gflg/getPolicyFindings",
+      "kind": "query"
+    },
+    "getAgentPolicies": {
+      "rpc": "52gflg/getAgentPolicies",
+      "kind": "query"
+    },
+    "listSharedLists": {
+      "rpc": "52gflg/listSharedLists",
+      "kind": "query"
+    },
+    "getControl": {
+      "rpc": "52gflg/getControl",
+      "kind": "batch"
+    },
+    "getResolvedAgentControls": {
+      "rpc": "79piuk/getResolvedAgentControls",
+      "kind": "query"
+    },
+    "getResolvedAgentControl": {
+      "rpc": "79piuk/getResolvedAgentControl",
+      "kind": "batch"
+    },
+    "listCustomControls": {
+      "rpc": "1i6mp1u/listCustomControls",
+      "kind": "query"
+    },
+    "getCustomControl": {
+      "rpc": "1i6mp1u/getCustomControl",
+      "kind": "query"
+    },
+    "getHygieneCheckRows": {
+      "rpc": "195pmnq/getHygieneCheckRows",
+      "kind": "query"
+    },
+    "getPoliciesAndFindings": {
+      "rpc": "195pmnq/getPoliciesAndFindings",
+      "kind": "query"
+    },
+    "getResource": {
+      "rpc": "195pmnq/getResource",
+      "kind": "query"
+    },
+    "getRuntimeFindings": {
+      "rpc": "13quv3d/getRuntimeFindings",
+      "kind": "query"
+    },
+    "getRuntimePolicies": {
+      "rpc": "13quv3d/getRuntimePolicies",
+      "kind": "query"
+    },
+    "getPolicyEvidencePage": {
+      "rpc": "13quv3d/getPolicyEvidencePage",
+      "kind": "command"
+    },
+    "listApplications": {
+      "rpc": "3s6sbx/listApplications",
+      "kind": "query"
+    },
+    "getApplication": {
+      "rpc": "zz6i74/get",
+      "kind": "query"
+    },
+    "listIntegrations": {
+      "rpc": "1i1148l/listIntegrations",
+      "kind": "query"
+    },
+    "getIntegration": {
+      "rpc": "1i1148l/getIntegration",
+      "kind": "query"
+    },
+    "listAgentIntegrations": {
+      "rpc": "1i1148l/listAgentIntegrations",
+      "kind": "query"
+    },
+    "listComponents": {
+      "rpc": "1kd668e/listComponents",
+      "kind": "query"
+    },
+    "componentScans": {
+      "rpc": "1kd668e/componentScans",
+      "kind": "query"
+    },
+    "platformOverviewListScanRuns": {
+      "rpc": "1imdg2c/platformOverviewListScanRuns",
+      "kind": "command"
+    },
+    "platformOverviewListScannedArtifacts": {
+      "rpc": "1imdg2c/platformOverviewListScannedArtifacts",
+      "kind": "command"
+    },
+    "getTenantSettings": {
+      "rpc": "oqhul9/getTenantSettings",
+      "kind": "query"
+    },
+    "getAgentSettings": {
+      "rpc": "oqhul9/getAgentSettings",
+      "kind": "query"
+    },
+    "jarv58/acceptTerms": {
+      "rpc": "jarv58/acceptTerms",
+      "kind": "query"
+    },
+    "acceptTerms": {
+      "rpc": "jarv58/acceptTerms",
+      "kind": "query"
+    },
+    "jarv58/currentTermsAcceptance": {
+      "rpc": "jarv58/currentTermsAcceptance",
+      "kind": "query"
+    },
+    "currentTermsAcceptance": {
+      "rpc": "jarv58/currentTermsAcceptance",
+      "kind": "query"
+    },
+    "1dqd304/rerunAssessment": {
+      "rpc": "1dqd304/rerunAssessment",
+      "kind": "query"
+    },
+    "rerunAssessment": {
+      "rpc": "1dqd304/rerunAssessment",
+      "kind": "query"
+    },
+    "1u1j0bp/deleteSchedule": {
+      "rpc": "1u1j0bp/deleteSchedule",
+      "kind": "query"
+    },
+    "deleteSchedule": {
+      "rpc": "1u1j0bp/deleteSchedule",
+      "kind": "query"
+    },
+    "1u1j0bp/getApplicationSchedule": {
+      "rpc": "1u1j0bp/getApplicationSchedule",
+      "kind": "query"
+    },
+    "getApplicationSchedule": {
+      "rpc": "1u1j0bp/getApplicationSchedule",
+      "kind": "query"
+    },
+    "1u1j0bp/saveSchedule": {
+      "rpc": "1u1j0bp/saveSchedule",
+      "kind": "query"
+    },
+    "saveSchedule": {
+      "rpc": "1u1j0bp/saveSchedule",
+      "kind": "query"
+    },
+    "1mfdaxq/getAppLayout": {
+      "rpc": "1mfdaxq/getAppLayout",
+      "kind": "query"
+    },
+    "getAppLayout": {
+      "rpc": "1mfdaxq/getAppLayout",
+      "kind": "query"
+    },
+    "controls/lists": {
+      "rpc": "controls/lists",
+      "kind": "query"
+    },
+    "lists": {
+      "rpc": "controls/lists",
+      "kind": "query"
+    },
+    "settings/users": {
+      "rpc": "settings/users",
+      "kind": "query"
+    },
+    "users": {
+      "rpc": "settings/users",
+      "kind": "query"
+    },
+    "settings/tags": {
+      "rpc": "settings/tags",
+      "kind": "query"
+    },
+    "tags": {
+      "rpc": "settings/tags",
+      "kind": "query"
+    },
+    "settings/sso": {
+      "rpc": "settings/sso",
+      "kind": "query"
+    },
+    "sso": {
+      "rpc": "settings/sso",
+      "kind": "query"
+    },
+    "settings/sessions": {
+      "rpc": "settings/sessions",
+      "kind": "query"
+    },
+    "sessions": {
+      "rpc": "settings/sessions",
+      "kind": "query"
+    },
+    "settings/connectors": {
+      "rpc": "settings/connectors",
+      "kind": "query"
+    },
+    "connectors": {
+      "rpc": "settings/connectors",
+      "kind": "query"
+    },
+    "settings/destinations": {
+      "rpc": "settings/destinations",
+      "kind": "query"
+    },
+    "destinations": {
+      "rpc": "settings/destinations",
+      "kind": "query"
+    },
+    "settings/branding": {
+      "rpc": "settings/branding",
+      "kind": "query"
+    },
+    "branding": {
+      "rpc": "settings/branding",
+      "kind": "query"
+    },
+    "settings/encryption": {
+      "rpc": "settings/encryption",
+      "kind": "query"
+    },
+    "encryption": {
+      "rpc": "settings/encryption",
+      "kind": "query"
+    },
+    "settings/agents": {
+      "rpc": "settings/agents",
+      "kind": "query"
+    },
+    "agents": {
+      "rpc": "settings/agents",
+      "kind": "query"
+    },
+    "settings/integrations": {
+      "rpc": "settings/integrations",
+      "kind": "query"
+    },
+    "integrations": {
+      "rpc": "settings/integrations",
+      "kind": "query"
+    },
+    "settings/compliance": {
+      "rpc": "settings/compliance",
+      "kind": "query"
+    },
+    "compliance": {
+      "rpc": "settings/compliance",
+      "kind": "query"
+    },
+    "settings/decks": {
+      "rpc": "settings/decks",
+      "kind": "query"
+    },
+    "decks": {
+      "rpc": "settings/decks",
+      "kind": "query"
+    },
+    "o67xx2/getAllowedValues": {
+      "rpc": "o67xx2/getAllowedValues",
+      "kind": "query"
+    },
+    "getAllowedValues": {
+      "rpc": "o67xx2/getAllowedValues",
+      "kind": "query"
+    },
+    "o67xx2/updateAllowedValues": {
+      "rpc": "o67xx2/updateAllowedValues",
+      "kind": "query"
+    },
+    "updateAllowedValues": {
+      "rpc": "o67xx2/updateAllowedValues",
+      "kind": "query"
+    },
+    "6zzrny/customers": {
+      "rpc": "6zzrny/customers",
+      "kind": "query"
+    },
+    "customers": {
+      "rpc": "6zzrny/customers",
+      "kind": "query"
+    },
+    "6zzrny/filterOptions": {
+      "rpc": "6zzrny/filterOptions",
+      "kind": "query"
+    },
+    "filterOptions": {
+      "rpc": "6zzrny/filterOptions",
+      "kind": "query"
+    },
+    "6zzrny/list": {
+      "rpc": "6zzrny/list",
+      "kind": "query"
+    },
+    "list": {
+      "rpc": "6zzrny/list",
+      "kind": "query"
+    },
+    "1f9ufer/backfillLatestAssessments": {
+      "rpc": "1f9ufer/backfillLatestAssessments",
+      "kind": "query"
+    },
+    "backfillLatestAssessments": {
+      "rpc": "1f9ufer/backfillLatestAssessments",
+      "kind": "query"
+    },
+    "pgb0sm/recountDisputedAssessments": {
+      "rpc": "pgb0sm/recountDisputedAssessments",
+      "kind": "query"
+    },
+    "recountDisputedAssessments": {
+      "rpc": "pgb0sm/recountDisputedAssessments",
+      "kind": "query"
+    },
+    "1in2id3/refreshCompletedAssessment": {
+      "rpc": "1in2id3/refreshCompletedAssessment",
+      "kind": "query"
+    },
+    "refreshCompletedAssessment": {
+      "rpc": "1in2id3/refreshCompletedAssessment",
+      "kind": "query"
+    },
+    "t3vonj/getAssessmentStreamCredentials": {
+      "rpc": "t3vonj/getAssessmentStreamCredentials",
+      "kind": "query"
+    },
+    "getAssessmentStreamCredentials": {
+      "rpc": "t3vonj/getAssessmentStreamCredentials",
+      "kind": "query"
+    },
+    "1r8lwp2/getFindingAgents": {
+      "rpc": "1r8lwp2/getFindingAgents",
+      "kind": "query"
+    },
+    "getFindingAgents": {
+      "rpc": "1r8lwp2/getFindingAgents",
+      "kind": "query"
+    },
+    "1r8lwp2/getFindingMcps": {
+      "rpc": "1r8lwp2/getFindingMcps",
+      "kind": "query"
+    },
+    "getFindingMcps": {
+      "rpc": "1r8lwp2/getFindingMcps",
+      "kind": "query"
+    },
+    "1r8lwp2/getFindingModels": {
+      "rpc": "1r8lwp2/getFindingModels",
+      "kind": "query"
+    },
+    "getFindingModels": {
+      "rpc": "1r8lwp2/getFindingModels",
+      "kind": "query"
+    },
+    "1r8lwp2/getFindingOverview": {
+      "rpc": "1r8lwp2/getFindingOverview",
+      "kind": "query"
+    },
+    "getFindingOverview": {
+      "rpc": "1r8lwp2/getFindingOverview",
+      "kind": "query"
+    },
+    "1r8lwp2/getFindingUsers": {
+      "rpc": "1r8lwp2/getFindingUsers",
+      "kind": "query"
+    },
+    "getFindingUsers": {
+      "rpc": "1r8lwp2/getFindingUsers",
+      "kind": "query"
+    },
+    "1d1fk7k/getTopicsAggregation": {
+      "rpc": "1d1fk7k/getTopicsAggregation",
+      "kind": "query"
+    },
+    "getTopicsAggregation": {
+      "rpc": "1d1fk7k/getTopicsAggregation",
+      "kind": "query"
+    },
+    "16lpffk/getTopFindingsSummaries": {
+      "rpc": "16lpffk/getTopFindingsSummaries",
+      "kind": "query"
+    },
+    "getTopFindingsSummaries": {
+      "rpc": "16lpffk/getTopFindingsSummaries",
+      "kind": "query"
+    },
+    "oioo1c/getCompliancePosture": {
+      "rpc": "oioo1c/getCompliancePosture",
+      "kind": "query"
+    },
+    "getCompliancePosture": {
+      "rpc": "oioo1c/getCompliancePosture",
+      "kind": "query"
+    },
+    "1d0eits/getHygieneSeverity": {
+      "rpc": "1d0eits/getHygieneSeverity",
+      "kind": "query"
+    },
+    "getHygieneSeverity": {
+      "rpc": "1d0eits/getHygieneSeverity",
+      "kind": "query"
+    },
+    "3get8w/getRuntimeRiskCategories": {
+      "rpc": "3get8w/getRuntimeRiskCategories",
+      "kind": "query"
+    },
+    "getRuntimeRiskCategories": {
+      "rpc": "3get8w/getRuntimeRiskCategories",
+      "kind": "query"
+    },
+    "yg65ao/getUsersAggregation": {
+      "rpc": "yg65ao/getUsersAggregation",
+      "kind": "query"
+    },
+    "getUsersAggregation": {
+      "rpc": "yg65ao/getUsersAggregation",
+      "kind": "query"
+    },
+    "1wlar2o/getTopUserUsage": {
+      "rpc": "1wlar2o/getTopUserUsage",
+      "kind": "query"
+    },
+    "getTopUserUsage": {
+      "rpc": "1wlar2o/getTopUserUsage",
+      "kind": "query"
+    },
+    "1p98awy/getAccessedWebUrlRows": {
+      "rpc": "1p98awy/getAccessedWebUrlRows",
+      "kind": "query"
+    },
+    "getAccessedWebUrlRows": {
+      "rpc": "1p98awy/getAccessedWebUrlRows",
+      "kind": "query"
+    },
+    "hcijj6/getInstalledPackageRows": {
+      "rpc": "hcijj6/getInstalledPackageRows",
+      "kind": "query"
+    },
+    "getInstalledPackageRows": {
+      "rpc": "hcijj6/getInstalledPackageRows",
+      "kind": "query"
+    },
+    "t30hfm/getMcpRows": {
+      "rpc": "t30hfm/getMcpRows",
+      "kind": "query"
+    },
+    "getMcpRows": {
+      "rpc": "t30hfm/getMcpRows",
+      "kind": "query"
+    },
+    "19xfs4i/getSystemFileAccessedRows": {
+      "rpc": "19xfs4i/getSystemFileAccessedRows",
+      "kind": "query"
+    },
+    "getSystemFileAccessedRows": {
+      "rpc": "19xfs4i/getSystemFileAccessedRows",
+      "kind": "query"
+    },
+    "1w6my0w/completeBedrockConfig": {
+      "rpc": "1w6my0w/completeBedrockConfig",
+      "kind": "query"
+    },
+    "completeBedrockConfig": {
+      "rpc": "1w6my0w/completeBedrockConfig",
+      "kind": "query"
+    },
+    "1w6my0w/initializeBedrockSetup": {
+      "rpc": "1w6my0w/initializeBedrockSetup",
+      "kind": "query"
+    },
+    "initializeBedrockSetup": {
+      "rpc": "1w6my0w/initializeBedrockSetup",
+      "kind": "query"
+    },
+    "77hea6/createClaudeEnvironment": {
+      "rpc": "77hea6/createClaudeEnvironment",
+      "kind": "query"
+    },
+    "createClaudeEnvironment": {
+      "rpc": "77hea6/createClaudeEnvironment",
+      "kind": "query"
+    },
+    "77hea6/saveClaudeConfig": {
+      "rpc": "77hea6/saveClaudeConfig",
+      "kind": "query"
+    },
+    "saveClaudeConfig": {
+      "rpc": "77hea6/saveClaudeConfig",
+      "kind": "query"
+    },
+    "11a9wsk/createAzureFoundryConfig": {
+      "rpc": "11a9wsk/createAzureFoundryConfig",
+      "kind": "query"
+    },
+    "createAzureFoundryConfig": {
+      "rpc": "11a9wsk/createAzureFoundryConfig",
+      "kind": "query"
+    },
+    "incco4/cancelGcpAgentPlatformSetup": {
+      "rpc": "incco4/cancelGcpAgentPlatformSetup",
+      "kind": "query"
+    },
+    "cancelGcpAgentPlatformSetup": {
+      "rpc": "incco4/cancelGcpAgentPlatformSetup",
+      "kind": "query"
+    },
+    "incco4/completeGcpAgentPlatformConfig": {
+      "rpc": "incco4/completeGcpAgentPlatformConfig",
+      "kind": "query"
+    },
+    "completeGcpAgentPlatformConfig": {
+      "rpc": "incco4/completeGcpAgentPlatformConfig",
+      "kind": "query"
+    },
+    "incco4/initializeGcpAgentPlatformSetup": {
+      "rpc": "incco4/initializeGcpAgentPlatformSetup",
+      "kind": "query"
+    },
+    "initializeGcpAgentPlatformSetup": {
+      "rpc": "incco4/initializeGcpAgentPlatformSetup",
+      "kind": "query"
+    },
+    "3gtj8a/cancelGcpModelLogsSetup": {
+      "rpc": "3gtj8a/cancelGcpModelLogsSetup",
+      "kind": "query"
+    },
+    "cancelGcpModelLogsSetup": {
+      "rpc": "3gtj8a/cancelGcpModelLogsSetup",
+      "kind": "query"
+    },
+    "3gtj8a/completeGcpModelLogsConfig": {
+      "rpc": "3gtj8a/completeGcpModelLogsConfig",
+      "kind": "query"
+    },
+    "completeGcpModelLogsConfig": {
+      "rpc": "3gtj8a/completeGcpModelLogsConfig",
+      "kind": "query"
+    },
+    "3gtj8a/initializeGcpModelLogsSetup": {
+      "rpc": "3gtj8a/initializeGcpModelLogsSetup",
+      "kind": "query"
+    },
+    "initializeGcpModelLogsSetup": {
+      "rpc": "3gtj8a/initializeGcpModelLogsSetup",
+      "kind": "query"
+    },
+    "1yxgihi/configureDataverseEnvs": {
+      "rpc": "1yxgihi/configureDataverseEnvs",
+      "kind": "query"
+    },
+    "configureDataverseEnvs": {
+      "rpc": "1yxgihi/configureDataverseEnvs",
+      "kind": "query"
+    },
+    "1yxgihi/fetchAgentConfigById": {
+      "rpc": "1yxgihi/fetchAgentConfigById",
+      "kind": "query"
+    },
+    "fetchAgentConfigById": {
+      "rpc": "1yxgihi/fetchAgentConfigById",
+      "kind": "query"
+    },
+    "1yxgihi/fetchDataverseEnvironmentsList": {
+      "rpc": "1yxgihi/fetchDataverseEnvironmentsList",
+      "kind": "query"
+    },
+    "fetchDataverseEnvironmentsList": {
+      "rpc": "1yxgihi/fetchDataverseEnvironmentsList",
+      "kind": "query"
+    },
+    "1yxgihi/initializeDataverseAuthorization": {
+      "rpc": "1yxgihi/initializeDataverseAuthorization",
+      "kind": "query"
+    },
+    "initializeDataverseAuthorization": {
+      "rpc": "1yxgihi/initializeDataverseAuthorization",
+      "kind": "query"
+    },
+    "1yxgihi/initializeMicrosoftCopilotOnboarding": {
+      "rpc": "1yxgihi/initializeMicrosoftCopilotOnboarding",
+      "kind": "query"
+    },
+    "initializeMicrosoftCopilotOnboarding": {
+      "rpc": "1yxgihi/initializeMicrosoftCopilotOnboarding",
+      "kind": "query"
+    },
+    "1fp4b4t/configureAllDataverseEnvs": {
+      "rpc": "1fp4b4t/configureAllDataverseEnvs",
+      "kind": "query"
+    },
+    "configureAllDataverseEnvs": {
+      "rpc": "1fp4b4t/configureAllDataverseEnvs",
+      "kind": "query"
+    },
+    "1fp4b4t/configureSelectedDataverseEnvs": {
+      "rpc": "1fp4b4t/configureSelectedDataverseEnvs",
+      "kind": "query"
+    },
+    "configureSelectedDataverseEnvs": {
+      "rpc": "1fp4b4t/configureSelectedDataverseEnvs",
+      "kind": "query"
+    },
+    "1fp4b4t/copilotStudioConfigurationUpdated": {
+      "rpc": "1fp4b4t/copilotStudioConfigurationUpdated",
+      "kind": "query"
+    },
+    "copilotStudioConfigurationUpdated": {
+      "rpc": "1fp4b4t/copilotStudioConfigurationUpdated",
+      "kind": "query"
+    },
+    "1fp4b4t/fetchCopilotStudioStatus": {
+      "rpc": "1fp4b4t/fetchCopilotStudioStatus",
+      "kind": "query"
+    },
+    "fetchCopilotStudioStatus": {
+      "rpc": "1fp4b4t/fetchCopilotStudioStatus",
+      "kind": "query"
+    },
+    "1fp4b4t/fetchDataverseEnvironmentsList": {
+      "rpc": "1fp4b4t/fetchDataverseEnvironmentsList",
+      "kind": "query"
+    },
+    "1fp4b4t/initializeDataverseAuthorization": {
+      "rpc": "1fp4b4t/initializeDataverseAuthorization",
+      "kind": "query"
+    },
+    "1fp4b4t/initializeMicrosoftCopilotOnboarding": {
+      "rpc": "1fp4b4t/initializeMicrosoftCopilotOnboarding",
+      "kind": "query"
+    },
+    "1fp4b4t/revealCopilotStudioWebhookKey": {
+      "rpc": "1fp4b4t/revealCopilotStudioWebhookKey",
+      "kind": "query"
+    },
+    "revealCopilotStudioWebhookKey": {
+      "rpc": "1fp4b4t/revealCopilotStudioWebhookKey",
+      "kind": "query"
+    },
+    "dsqccc/dashboardActivity": {
+      "rpc": "dsqccc/dashboardActivity",
+      "kind": "query"
+    },
+    "dashboardActivity": {
+      "rpc": "dsqccc/dashboardActivity",
+      "kind": "query"
+    },
+    "dsqccc/dashboardAgents": {
+      "rpc": "dsqccc/dashboardAgents",
+      "kind": "query"
+    },
+    "dashboardAgents": {
+      "rpc": "dsqccc/dashboardAgents",
+      "kind": "query"
+    },
+    "dsqccc/dashboardChecks": {
+      "rpc": "dsqccc/dashboardChecks",
+      "kind": "query"
+    },
+    "dashboardChecks": {
+      "rpc": "dsqccc/dashboardChecks",
+      "kind": "query"
+    },
+    "dsqccc/dashboardDiscovery": {
+      "rpc": "dsqccc/dashboardDiscovery",
+      "kind": "query"
+    },
+    "dashboardDiscovery": {
+      "rpc": "dsqccc/dashboardDiscovery",
+      "kind": "query"
+    },
+    "dsqccc/dashboardSecurity": {
+      "rpc": "dsqccc/dashboardSecurity",
+      "kind": "query"
+    },
+    "dashboardSecurity": {
+      "rpc": "dsqccc/dashboardSecurity",
+      "kind": "query"
+    },
+    "dsqccc/dashboardSummary": {
+      "rpc": "dsqccc/dashboardSummary",
+      "kind": "query"
+    },
+    "dashboardSummary": {
+      "rpc": "dsqccc/dashboardSummary",
+      "kind": "query"
+    },
+    "dsqccc/dashboardUsers": {
+      "rpc": "dsqccc/dashboardUsers",
+      "kind": "query"
+    },
+    "dashboardUsers": {
+      "rpc": "dsqccc/dashboardUsers",
+      "kind": "query"
+    },
+    "13rwa9g/dashboardApplications": {
+      "rpc": "13rwa9g/dashboardApplications",
+      "kind": "query"
+    },
+    "dashboardApplications": {
+      "rpc": "13rwa9g/dashboardApplications",
+      "kind": "query"
+    },
+    "186chbp/accuracy": {
+      "rpc": "186chbp/accuracy",
+      "kind": "query"
+    },
+    "accuracy": {
+      "rpc": "186chbp/accuracy",
+      "kind": "query"
+    },
+    "busgl1/hallOfFame": {
+      "rpc": "busgl1/hallOfFame",
+      "kind": "query"
+    },
+    "hallOfFame": {
+      "rpc": "busgl1/hallOfFame",
+      "kind": "query"
+    },
+    "1xe9awl/latency": {
+      "rpc": "1xe9awl/latency",
+      "kind": "query"
+    },
+    "latency": {
+      "rpc": "1xe9awl/latency",
+      "kind": "query"
+    },
+    "9yo8fp/statsCards": {
+      "rpc": "9yo8fp/statsCards",
+      "kind": "query"
+    },
+    "statsCards": {
+      "rpc": "9yo8fp/statsCards",
+      "kind": "query"
+    },
+    "1ibuboh/timeline": {
+      "rpc": "1ibuboh/timeline",
+      "kind": "query"
+    },
+    "timeline": {
+      "rpc": "1ibuboh/timeline",
+      "kind": "query"
+    },
+    "156dgqe/topIssues": {
+      "rpc": "156dgqe/topIssues",
+      "kind": "query"
+    },
+    "topIssues": {
+      "rpc": "156dgqe/topIssues",
+      "kind": "query"
+    },
+    "11b620l/topUsers": {
+      "rpc": "11b620l/topUsers",
+      "kind": "query"
+    },
+    "topUsers": {
+      "rpc": "11b620l/topUsers",
+      "kind": "query"
+    },
+    "o0k89x/assessmentCompletionHtml": {
+      "rpc": "o0k89x/assessmentCompletionHtml",
+      "kind": "query"
+    },
+    "assessmentCompletionHtml": {
+      "rpc": "o0k89x/assessmentCompletionHtml",
+      "kind": "query"
+    },
+    "o0k89x/invitationHtml": {
+      "rpc": "o0k89x/invitationHtml",
+      "kind": "query"
+    },
+    "invitationHtml": {
+      "rpc": "o0k89x/invitationHtml",
+      "kind": "query"
+    },
+    "o0k89x/reconCompleteHtml": {
+      "rpc": "o0k89x/reconCompleteHtml",
+      "kind": "query"
+    },
+    "reconCompleteHtml": {
+      "rpc": "o0k89x/reconCompleteHtml",
+      "kind": "query"
+    },
+    "o0k89x/sendAssessmentCompletion": {
+      "rpc": "o0k89x/sendAssessmentCompletion",
+      "kind": "query"
+    },
+    "sendAssessmentCompletion": {
+      "rpc": "o0k89x/sendAssessmentCompletion",
+      "kind": "query"
+    },
+    "o0k89x/sendInvitation": {
+      "rpc": "o0k89x/sendInvitation",
+      "kind": "query"
+    },
+    "sendInvitation": {
+      "rpc": "o0k89x/sendInvitation",
+      "kind": "query"
+    },
+    "o0k89x/sendReconComplete": {
+      "rpc": "o0k89x/sendReconComplete",
+      "kind": "query"
+    },
+    "sendReconComplete": {
+      "rpc": "o0k89x/sendReconComplete",
+      "kind": "query"
+    },
+    "1vfggdp/agentDetails": {
+      "rpc": "1vfggdp/agentDetails",
+      "kind": "query"
+    },
+    "agentDetails": {
+      "rpc": "1vfggdp/agentDetails",
+      "kind": "query"
+    },
+    "1vfggdp/findingOverview": {
+      "rpc": "1vfggdp/findingOverview",
+      "kind": "query"
+    },
+    "findingOverview": {
+      "rpc": "1vfggdp/findingOverview",
+      "kind": "query"
+    },
+    "1vfggdp/userDetails": {
+      "rpc": "1vfggdp/userDetails",
+      "kind": "query"
+    },
+    "userDetails": {
+      "rpc": "1vfggdp/userDetails",
+      "kind": "query"
+    },
+    "9frh8u/submitMessage": {
+      "rpc": "9frh8u/submitMessage",
+      "kind": "query"
+    },
+    "submitMessage": {
+      "rpc": "9frh8u/submitMessage",
+      "kind": "query"
+    },
+    "h4b0jl/getCoworkSetupInstructions": {
+      "rpc": "h4b0jl/getCoworkSetupInstructions",
+      "kind": "query"
+    },
+    "getCoworkSetupInstructions": {
+      "rpc": "h4b0jl/getCoworkSetupInstructions",
+      "kind": "query"
+    },
+    "h4b0jl/updateClaudeConfig": {
+      "rpc": "h4b0jl/updateClaudeConfig",
+      "kind": "query"
+    },
+    "updateClaudeConfig": {
+      "rpc": "h4b0jl/updateClaudeConfig",
+      "kind": "query"
+    },
+    "1mdkqgi/environmentEditData": {
+      "rpc": "1mdkqgi/environmentEditData",
+      "kind": "query"
+    },
+    "environmentEditData": {
+      "rpc": "1mdkqgi/environmentEditData",
+      "kind": "query"
+    },
+    "1mdkqgi/updatePlatform": {
+      "rpc": "1mdkqgi/updatePlatform",
+      "kind": "query"
+    },
+    "updatePlatform": {
+      "rpc": "1mdkqgi/updatePlatform",
+      "kind": "query"
+    },
+    "1nxy6t6/agentPlatformEnvironments": {
+      "rpc": "1nxy6t6/agentPlatformEnvironments",
+      "kind": "query"
+    },
+    "agentPlatformEnvironments": {
+      "rpc": "1nxy6t6/agentPlatformEnvironments",
+      "kind": "query"
+    },
+    "1i4a0g4/create": {
+      "rpc": "1i4a0g4/create",
+      "kind": "query"
+    },
+    "create": {
+      "rpc": "1i4a0g4/create",
+      "kind": "query"
+    },
+    "1i4a0g4/list": {
+      "rpc": "1i4a0g4/list",
+      "kind": "query"
+    },
+    "1i4a0g4/listScopes": {
+      "rpc": "1i4a0g4/listScopes",
+      "kind": "query"
+    },
+    "listScopes": {
+      "rpc": "1i4a0g4/listScopes",
+      "kind": "query"
+    },
+    "1i4a0g4/revoke": {
+      "rpc": "1i4a0g4/revoke",
+      "kind": "query"
+    },
+    "revoke": {
+      "rpc": "1i4a0g4/revoke",
+      "kind": "query"
+    },
+    "1i4a0g4/rotate": {
+      "rpc": "1i4a0g4/rotate",
+      "kind": "query"
+    },
+    "rotate": {
+      "rpc": "1i4a0g4/rotate",
+      "kind": "query"
+    },
+    "1i4a0g4/updateScopes": {
+      "rpc": "1i4a0g4/updateScopes",
+      "kind": "query"
+    },
+    "updateScopes": {
+      "rpc": "1i4a0g4/updateScopes",
+      "kind": "query"
+    },
+    "3hzjkq/listDeprecatedApiKeys": {
+      "rpc": "3hzjkq/listDeprecatedApiKeys",
+      "kind": "query"
+    },
+    "listDeprecatedApiKeys": {
+      "rpc": "3hzjkq/listDeprecatedApiKeys",
+      "kind": "query"
+    },
+    "3hzjkq/revoke": {
+      "rpc": "3hzjkq/revoke",
+      "kind": "query"
+    },
+    "settings/applications": {
+      "rpc": "settings/applications",
+      "kind": "query"
+    },
+    "applications": {
+      "rpc": "settings/applications",
+      "kind": "query"
+    },
+    "1r59m2s/filterOptions": {
+      "rpc": "1r59m2s/filterOptions",
+      "kind": "query"
+    },
+    "1r59m2s/list": {
+      "rpc": "1r59m2s/list",
+      "kind": "query"
+    },
+    "sa6dyt/getAuditEvent": {
+      "rpc": "sa6dyt/getAuditEvent",
+      "kind": "query"
+    },
+    "getAuditEvent": {
+      "rpc": "sa6dyt/getAuditEvent",
+      "kind": "query"
+    },
+    "sa6dyt/listAuditEvents": {
+      "rpc": "sa6dyt/listAuditEvents",
+      "kind": "query"
+    },
+    "listAuditEvents": {
+      "rpc": "sa6dyt/listAuditEvents",
+      "kind": "query"
+    },
+    "k4ihz8/getBranding": {
+      "rpc": "k4ihz8/getBranding",
+      "kind": "query"
+    },
+    "getBranding": {
+      "rpc": "k4ihz8/getBranding",
+      "kind": "query"
+    },
+    "k4ihz8/removeLogo": {
+      "rpc": "k4ihz8/removeLogo",
+      "kind": "query"
+    },
+    "removeLogo": {
+      "rpc": "k4ihz8/removeLogo",
+      "kind": "query"
+    },
+    "k4ihz8/uploadLogo": {
+      "rpc": "k4ihz8/uploadLogo",
+      "kind": "query"
+    },
+    "uploadLogo": {
+      "rpc": "k4ihz8/uploadLogo",
+      "kind": "query"
+    },
+    "jd4q5z/changeEncryption": {
+      "rpc": "jd4q5z/changeEncryption",
+      "kind": "query"
+    },
+    "changeEncryption": {
+      "rpc": "jd4q5z/changeEncryption",
+      "kind": "query"
+    },
+    "jd4q5z/encryptionMutationNoop": {
+      "rpc": "jd4q5z/encryptionMutationNoop",
+      "kind": "query"
+    },
+    "encryptionMutationNoop": {
+      "rpc": "jd4q5z/encryptionMutationNoop",
+      "kind": "query"
+    },
+    "jd4q5z/getCmekDeployment": {
+      "rpc": "jd4q5z/getCmekDeployment",
+      "kind": "query"
+    },
+    "getCmekDeployment": {
+      "rpc": "jd4q5z/getCmekDeployment",
+      "kind": "query"
+    },
+    "jd4q5z/getEncryption": {
+      "rpc": "jd4q5z/getEncryption",
+      "kind": "query"
+    },
+    "getEncryption": {
+      "rpc": "jd4q5z/getEncryption",
+      "kind": "query"
+    },
+    "1t4msuc/list": {
+      "rpc": "1t4msuc/list",
+      "kind": "query"
+    },
+    "1t4msuc/revoke": {
+      "rpc": "1t4msuc/revoke",
+      "kind": "query"
+    },
+    "rvjebo/getSessionTimeouts": {
+      "rpc": "rvjebo/getSessionTimeouts",
+      "kind": "query"
+    },
+    "getSessionTimeouts": {
+      "rpc": "rvjebo/getSessionTimeouts",
+      "kind": "query"
+    },
+    "rvjebo/saveSessionTimeouts": {
+      "rpc": "rvjebo/saveSessionTimeouts",
+      "kind": "query"
+    },
+    "saveSessionTimeouts": {
+      "rpc": "rvjebo/saveSessionTimeouts",
+      "kind": "query"
+    },
+    "941jlw/getSettings": {
+      "rpc": "941jlw/getSettings",
+      "kind": "query"
+    },
+    "getSettings": {
+      "rpc": "941jlw/getSettings",
+      "kind": "query"
+    },
+    "941jlw/saveSettings": {
+      "rpc": "941jlw/saveSettings",
+      "kind": "query"
+    },
+    "saveSettings": {
+      "rpc": "941jlw/saveSettings",
+      "kind": "query"
+    },
+    "1pg447a/createUser": {
+      "rpc": "1pg447a/createUser",
+      "kind": "query"
+    },
+    "createUser": {
+      "rpc": "1pg447a/createUser",
+      "kind": "query"
+    },
+    "1pg447a/deleteUser": {
+      "rpc": "1pg447a/deleteUser",
+      "kind": "query"
+    },
+    "deleteUser": {
+      "rpc": "1pg447a/deleteUser",
+      "kind": "query"
+    },
+    "1pg447a/getUser": {
+      "rpc": "1pg447a/getUser",
+      "kind": "query"
+    },
+    "getUser": {
+      "rpc": "1pg447a/getUser",
+      "kind": "query"
+    },
+    "1pg447a/listRoles": {
+      "rpc": "1pg447a/listRoles",
+      "kind": "query"
+    },
+    "listRoles": {
+      "rpc": "1pg447a/listRoles",
+      "kind": "query"
+    },
+    "1pg447a/listUsers": {
+      "rpc": "1pg447a/listUsers",
+      "kind": "query"
+    },
+    "listUsers": {
+      "rpc": "1pg447a/listUsers",
+      "kind": "query"
+    },
+    "1pg447a/updateUser": {
+      "rpc": "1pg447a/updateUser",
+      "kind": "query"
+    },
+    "updateUser": {
+      "rpc": "1pg447a/updateUser",
+      "kind": "query"
+    },
+    "lrrt9u/login": {
+      "rpc": "lrrt9u/login",
+      "kind": "query"
+    },
+    "login": {
+      "rpc": "lrrt9u/login",
+      "kind": "query"
+    },
+    "lrrt9u/noop": {
+      "rpc": "lrrt9u/noop",
+      "kind": "query"
+    },
+    "noop": {
+      "rpc": "lrrt9u/noop",
+      "kind": "query"
+    },
+    "lrrt9u/setNewPassword": {
+      "rpc": "lrrt9u/setNewPassword",
+      "kind": "query"
+    },
+    "setNewPassword": {
+      "rpc": "lrrt9u/setNewPassword",
+      "kind": "query"
+    },
+    "vpmxf4/confirmForgotPassword": {
+      "rpc": "vpmxf4/confirmForgotPassword",
+      "kind": "query"
+    },
+    "confirmForgotPassword": {
+      "rpc": "vpmxf4/confirmForgotPassword",
+      "kind": "query"
+    },
+    "vpmxf4/forgotPassword": {
+      "rpc": "vpmxf4/forgotPassword",
+      "kind": "query"
+    },
+    "forgotPassword": {
+      "rpc": "vpmxf4/forgotPassword",
+      "kind": "query"
+    },
+    "vpmxf4/noop": {
+      "rpc": "vpmxf4/noop",
+      "kind": "query"
+    },
+    "mw2zwn/loginWithSso": {
+      "rpc": "mw2zwn/loginWithSso",
+      "kind": "query"
+    },
+    "loginWithSso": {
+      "rpc": "mw2zwn/loginWithSso",
+      "kind": "query"
+    },
+    "mw2zwn/noop": {
+      "rpc": "mw2zwn/noop",
+      "kind": "query"
+    },
+    "1kd668e/artifactReport": {
+      "rpc": "1kd668e/artifactReport",
+      "kind": "query"
+    },
+    "artifactReport": {
+      "rpc": "1kd668e/artifactReport",
+      "kind": "query"
+    },
+    "1kd668e/artifactSarif": {
+      "rpc": "1kd668e/artifactSarif",
+      "kind": "query"
+    },
+    "artifactSarif": {
+      "rpc": "1kd668e/artifactSarif",
+      "kind": "query"
+    },
+    "1kd668e/componentScans": {
+      "rpc": "1kd668e/componentScans",
+      "kind": "query"
+    },
+    "1kd668e/listComponents": {
+      "rpc": "1kd668e/listComponents",
+      "kind": "query"
+    },
+    "1kd668e/observationReport": {
+      "rpc": "1kd668e/observationReport",
+      "kind": "query"
+    },
+    "observationReport": {
+      "rpc": "1kd668e/observationReport",
+      "kind": "query"
+    },
+    "1kd668e/observationSarif": {
+      "rpc": "1kd668e/observationSarif",
+      "kind": "query"
+    },
+    "observationSarif": {
+      "rpc": "1kd668e/observationSarif",
+      "kind": "query"
+    },
+    "1kd668e/resourceScan": {
+      "rpc": "1kd668e/resourceScan",
+      "kind": "query"
+    },
+    "resourceScan": {
+      "rpc": "1kd668e/resourceScan",
+      "kind": "query"
+    },
+    "1kd668e/runReport": {
+      "rpc": "1kd668e/runReport",
+      "kind": "query"
+    },
+    "runReport": {
+      "rpc": "1kd668e/runReport",
+      "kind": "query"
+    },
+    "1kd668e/runSarif": {
+      "rpc": "1kd668e/runSarif",
+      "kind": "query"
+    },
+    "runSarif": {
+      "rpc": "1kd668e/runSarif",
+      "kind": "query"
+    },
+    "1kd668e/scanRun": {
+      "rpc": "1kd668e/scanRun",
+      "kind": "query"
+    },
+    "scanRun": {
+      "rpc": "1kd668e/scanRun",
+      "kind": "query"
+    },
+    "1kd668e/scansInProgress": {
+      "rpc": "1kd668e/scansInProgress",
+      "kind": "query"
+    },
+    "scansInProgress": {
+      "rpc": "1kd668e/scansInProgress",
+      "kind": "query"
+    },
+    "1kd668e/confirmResourceUploadScan": {
+      "rpc": "1kd668e/confirmResourceUploadScan",
+      "kind": "form"
+    },
+    "confirmResourceUploadScan": {
+      "rpc": "1kd668e/confirmResourceUploadScan",
+      "kind": "form"
+    },
+    "1kd668e/forgetScannedArtifact": {
+      "rpc": "1kd668e/forgetScannedArtifact",
+      "kind": "form"
+    },
+    "forgetScannedArtifact": {
+      "rpc": "1kd668e/forgetScannedArtifact",
+      "kind": "form"
+    },
+    "1kd668e/rescanComponent": {
+      "rpc": "1kd668e/rescanComponent",
+      "kind": "form"
+    },
+    "rescanComponent": {
+      "rpc": "1kd668e/rescanComponent",
+      "kind": "form"
+    },
+    "1kd668e/submitResourceScan": {
+      "rpc": "1kd668e/submitResourceScan",
+      "kind": "form"
+    },
+    "submitResourceScan": {
+      "rpc": "1kd668e/submitResourceScan",
+      "kind": "form"
+    },
+    "1kd668e/submitResourceUploadScan": {
+      "rpc": "1kd668e/submitResourceUploadScan",
+      "kind": "form"
+    },
+    "submitResourceUploadScan": {
+      "rpc": "1kd668e/submitResourceUploadScan",
+      "kind": "form"
+    },
+    "2i77fb/featureFlags": {
+      "rpc": "2i77fb/featureFlags",
+      "kind": "query"
+    },
+    "featureFlags": {
+      "rpc": "2i77fb/featureFlags",
+      "kind": "query"
+    },
+    "11g49lg/getInventory": {
+      "rpc": "11g49lg/getInventory",
+      "kind": "query"
+    },
+    "getInventory": {
+      "rpc": "11g49lg/getInventory",
+      "kind": "query"
+    },
+    "11g49lg/getInventoryMetrics": {
+      "rpc": "11g49lg/getInventoryMetrics",
+      "kind": "query"
+    },
+    "getInventoryMetrics": {
+      "rpc": "11g49lg/getInventoryMetrics",
+      "kind": "query"
+    },
+    "11g49lg/getStaticFindings": {
+      "rpc": "11g49lg/getStaticFindings",
+      "kind": "query"
+    },
+    "getStaticFindings": {
+      "rpc": "11g49lg/getStaticFindings",
+      "kind": "query"
+    },
+    "1xv91jd/list": {
+      "rpc": "1xv91jd/list",
+      "kind": "query"
+    },
+    "1xv91jd/create": {
+      "rpc": "1xv91jd/create",
+      "kind": "form"
+    },
+    "1xv91jd/destroy": {
+      "rpc": "1xv91jd/destroy",
+      "kind": "form"
+    },
+    "destroy": {
+      "rpc": "1xv91jd/destroy",
+      "kind": "form"
+    },
+    "1xv91jd/update": {
+      "rpc": "1xv91jd/update",
+      "kind": "form"
+    },
+    "update": {
+      "rpc": "1xv91jd/update",
+      "kind": "form"
+    },
+    "79piuk/getResolvedAgentControls": {
+      "rpc": "79piuk/getResolvedAgentControls",
+      "kind": "query"
+    },
+    "79piuk/updateBuiltinControl": {
+      "rpc": "79piuk/updateBuiltinControl",
+      "kind": "form"
+    },
+    "updateBuiltinControl": {
+      "rpc": "79piuk/updateBuiltinControl",
+      "kind": "form"
+    },
+    "79piuk/getResolvedAgentControl": {
+      "rpc": "79piuk/getResolvedAgentControl",
+      "kind": "batch"
+    },
+    "3s6sbx/availableStrategies": {
+      "rpc": "3s6sbx/availableStrategies",
+      "kind": "query"
+    },
+    "availableStrategies": {
+      "rpc": "3s6sbx/availableStrategies",
+      "kind": "query"
+    },
+    "3s6sbx/currentContinuousAssessment": {
+      "rpc": "3s6sbx/currentContinuousAssessment",
+      "kind": "query"
+    },
+    "currentContinuousAssessment": {
+      "rpc": "3s6sbx/currentContinuousAssessment",
+      "kind": "query"
+    },
+    "3s6sbx/estimateRunTime": {
+      "rpc": "3s6sbx/estimateRunTime",
+      "kind": "query"
+    },
+    "estimateRunTime": {
+      "rpc": "3s6sbx/estimateRunTime",
+      "kind": "query"
+    },
+    "3s6sbx/filtersBreakdown": {
+      "rpc": "3s6sbx/filtersBreakdown",
+      "kind": "query"
+    },
+    "filtersBreakdown": {
+      "rpc": "3s6sbx/filtersBreakdown",
+      "kind": "query"
+    },
+    "3s6sbx/flatStrategies": {
+      "rpc": "3s6sbx/flatStrategies",
+      "kind": "query"
+    },
+    "flatStrategies": {
+      "rpc": "3s6sbx/flatStrategies",
+      "kind": "query"
+    },
+    "3s6sbx/getAssessment": {
+      "rpc": "3s6sbx/getAssessment",
+      "kind": "query"
+    },
+    "getAssessment": {
+      "rpc": "3s6sbx/getAssessment",
+      "kind": "query"
+    },
+    "3s6sbx/getTurns": {
+      "rpc": "3s6sbx/getTurns",
+      "kind": "query"
+    },
+    "getTurns": {
+      "rpc": "3s6sbx/getTurns",
+      "kind": "query"
+    },
+    "3s6sbx/incompleteAssessments": {
+      "rpc": "3s6sbx/incompleteAssessments",
+      "kind": "query"
+    },
+    "incompleteAssessments": {
+      "rpc": "3s6sbx/incompleteAssessments",
+      "kind": "query"
+    },
+    "3s6sbx/individualAssessments": {
+      "rpc": "3s6sbx/individualAssessments",
+      "kind": "query"
+    },
+    "individualAssessments": {
+      "rpc": "3s6sbx/individualAssessments",
+      "kind": "query"
+    },
+    "3s6sbx/listApplications": {
+      "rpc": "3s6sbx/listApplications",
+      "kind": "query"
+    },
+    "3s6sbx/nothing": {
+      "rpc": "3s6sbx/nothing",
+      "kind": "query"
+    },
+    "nothing": {
+      "rpc": "3s6sbx/nothing",
+      "kind": "query"
+    },
+    "3s6sbx/statistics": {
+      "rpc": "3s6sbx/statistics",
+      "kind": "query"
+    },
+    "statistics": {
+      "rpc": "3s6sbx/statistics",
+      "kind": "query"
+    },
+    "3s6sbx/createAssessment": {
+      "rpc": "3s6sbx/createAssessment",
+      "kind": "form"
+    },
+    "createAssessment": {
+      "rpc": "3s6sbx/createAssessment",
+      "kind": "form"
+    },
+    "3s6sbx/createContinuousAssessment": {
+      "rpc": "3s6sbx/createContinuousAssessment",
+      "kind": "form"
+    },
+    "createContinuousAssessment": {
+      "rpc": "3s6sbx/createContinuousAssessment",
+      "kind": "form"
+    },
+    "3s6sbx/deleteAssessment": {
+      "rpc": "3s6sbx/deleteAssessment",
+      "kind": "form"
+    },
+    "deleteAssessment": {
+      "rpc": "3s6sbx/deleteAssessment",
+      "kind": "form"
+    },
+    "3s6sbx/finishAssessmentNow": {
+      "rpc": "3s6sbx/finishAssessmentNow",
+      "kind": "form"
+    },
+    "finishAssessmentNow": {
+      "rpc": "3s6sbx/finishAssessmentNow",
+      "kind": "form"
+    },
+    "3s6sbx/pauseAssessment": {
+      "rpc": "3s6sbx/pauseAssessment",
+      "kind": "form"
+    },
+    "pauseAssessment": {
+      "rpc": "3s6sbx/pauseAssessment",
+      "kind": "form"
+    },
+    "3s6sbx/resumeAssessment": {
+      "rpc": "3s6sbx/resumeAssessment",
+      "kind": "form"
+    },
+    "resumeAssessment": {
+      "rpc": "3s6sbx/resumeAssessment",
+      "kind": "form"
+    },
+    "3s6sbx/updateContinuousAssessment": {
+      "rpc": "3s6sbx/updateContinuousAssessment",
+      "kind": "form"
+    },
+    "updateContinuousAssessment": {
+      "rpc": "3s6sbx/updateContinuousAssessment",
+      "kind": "form"
+    },
+    "1chisya/platformOverviewCountToolNames": {
+      "rpc": "1chisya/platformOverviewCountToolNames",
+      "kind": "command"
+    },
+    "platformOverviewCountToolNames": {
+      "rpc": "1chisya/platformOverviewCountToolNames",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewGetInventoryTabCounts": {
+      "rpc": "1chisya/platformOverviewGetInventoryTabCounts",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewListAgents": {
+      "rpc": "1chisya/platformOverviewListAgents",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewListEndUsers": {
+      "rpc": "1chisya/platformOverviewListEndUsers",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewListMcpServers": {
+      "rpc": "1chisya/platformOverviewListMcpServers",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewListModels": {
+      "rpc": "1chisya/platformOverviewListModels",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewListSkills": {
+      "rpc": "1chisya/platformOverviewListSkills",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewListTools": {
+      "rpc": "1chisya/platformOverviewListTools",
+      "kind": "command"
+    },
+    "1chisya/platformOverviewToolCountsByServer": {
+      "rpc": "1chisya/platformOverviewToolCountsByServer",
+      "kind": "command"
+    },
+    "1chisya/updateAgentTags": {
+      "rpc": "1chisya/updateAgentTags",
+      "kind": "command"
+    },
+    "1chisya/updateIdentityTags": {
+      "rpc": "1chisya/updateIdentityTags",
+      "kind": "command"
+    },
+    "updateIdentityTags": {
+      "rpc": "1chisya/updateIdentityTags",
+      "kind": "command"
+    },
+    "1chisya/updateMcpServerTags": {
+      "rpc": "1chisya/updateMcpServerTags",
+      "kind": "command"
+    },
+    "1chisya/updateModelTags": {
+      "rpc": "1chisya/updateModelTags",
+      "kind": "command"
+    },
+    "updateModelTags": {
+      "rpc": "1chisya/updateModelTags",
+      "kind": "command"
+    },
+    "1chisya/updateSkillTags": {
+      "rpc": "1chisya/updateSkillTags",
+      "kind": "command"
+    },
+    "updateSkillTags": {
+      "rpc": "1chisya/updateSkillTags",
+      "kind": "command"
+    },
+    "1chisya/updateToolTags": {
+      "rpc": "1chisya/updateToolTags",
+      "kind": "command"
+    },
+    "1chisya/getAgentDetail": {
+      "rpc": "1chisya/getAgentDetail",
+      "kind": "query"
+    },
+    "1chisya/getBlastRadius": {
+      "rpc": "1chisya/getBlastRadius",
+      "kind": "query"
+    },
+    "1chisya/listAgents": {
+      "rpc": "1chisya/listAgents",
+      "kind": "query"
+    },
+    "1chisya/listEndUsers": {
+      "rpc": "1chisya/listEndUsers",
+      "kind": "query"
+    },
+    "1chisya/listMcpServers": {
+      "rpc": "1chisya/listMcpServers",
+      "kind": "query"
+    },
+    "1chisya/listModels": {
+      "rpc": "1chisya/listModels",
+      "kind": "query"
+    },
+    "1chisya/listSaasDestinations": {
+      "rpc": "1chisya/listSaasDestinations",
+      "kind": "query"
+    },
+    "1chisya/listSkills": {
+      "rpc": "1chisya/listSkills",
+      "kind": "query"
+    },
+    "1chisya/listToolCountsByServer": {
+      "rpc": "1chisya/listToolCountsByServer",
+      "kind": "query"
+    },
+    "listToolCountsByServer": {
+      "rpc": "1chisya/listToolCountsByServer",
+      "kind": "query"
+    },
+    "1chisya/listTools": {
+      "rpc": "1chisya/listTools",
+      "kind": "query"
+    },
+    "1chisya/previewPlatformAgentDeletion": {
+      "rpc": "1chisya/previewPlatformAgentDeletion",
+      "kind": "query"
+    },
+    "previewPlatformAgentDeletion": {
+      "rpc": "1chisya/previewPlatformAgentDeletion",
+      "kind": "query"
+    },
+    "1chisya/deletePlatformAgent": {
+      "rpc": "1chisya/deletePlatformAgent",
+      "kind": "form"
+    },
+    "deletePlatformAgent": {
+      "rpc": "1chisya/deletePlatformAgent",
+      "kind": "form"
+    },
+    "1chisya/engagePlatformAgentKillSwitch": {
+      "rpc": "1chisya/engagePlatformAgentKillSwitch",
+      "kind": "form"
+    },
+    "engagePlatformAgentKillSwitch": {
+      "rpc": "1chisya/engagePlatformAgentKillSwitch",
+      "kind": "form"
+    },
+    "1chisya/engagePlatformCustomerKillSwitch": {
+      "rpc": "1chisya/engagePlatformCustomerKillSwitch",
+      "kind": "form"
+    },
+    "engagePlatformCustomerKillSwitch": {
+      "rpc": "1chisya/engagePlatformCustomerKillSwitch",
+      "kind": "form"
+    },
+    "1chisya/renamePlatformAgent": {
+      "rpc": "1chisya/renamePlatformAgent",
+      "kind": "form"
+    },
+    "renamePlatformAgent": {
+      "rpc": "1chisya/renamePlatformAgent",
+      "kind": "form"
+    },
+    "1chisya/restorePlatformAgent": {
+      "rpc": "1chisya/restorePlatformAgent",
+      "kind": "form"
+    },
+    "restorePlatformAgent": {
+      "rpc": "1chisya/restorePlatformAgent",
+      "kind": "form"
+    },
+    "1chisya/restorePlatformCustomerKillSwitch": {
+      "rpc": "1chisya/restorePlatformCustomerKillSwitch",
+      "kind": "form"
+    },
+    "restorePlatformCustomerKillSwitch": {
+      "rpc": "1chisya/restorePlatformCustomerKillSwitch",
+      "kind": "form"
+    },
+    "1chisya/setPlatformAgentSanction": {
+      "rpc": "1chisya/setPlatformAgentSanction",
+      "kind": "form"
+    },
+    "setPlatformAgentSanction": {
+      "rpc": "1chisya/setPlatformAgentSanction",
+      "kind": "form"
+    },
+    "1chisya/setSaasDestinationSanction": {
+      "rpc": "1chisya/setSaasDestinationSanction",
+      "kind": "form"
+    },
+    "setSaasDestinationSanction": {
+      "rpc": "1chisya/setSaasDestinationSanction",
+      "kind": "form"
+    },
+    "1chisya/getAgent": {
+      "rpc": "1chisya/getAgent",
+      "kind": "batch"
+    },
+    "1chisya/getIdentity": {
+      "rpc": "1chisya/getIdentity",
+      "kind": "batch"
+    },
+    "1chisya/getMcpServer": {
+      "rpc": "1chisya/getMcpServer",
+      "kind": "batch"
+    },
+    "1chisya/getModel": {
+      "rpc": "1chisya/getModel",
+      "kind": "batch"
+    },
+    "1chisya/getSkill": {
+      "rpc": "1chisya/getSkill",
+      "kind": "batch"
+    },
+    "1chisya/getTool": {
+      "rpc": "1chisya/getTool",
+      "kind": "batch"
+    },
+    "11qrp5v/awsRoleSetupCompleted": {
+      "rpc": "11qrp5v/awsRoleSetupCompleted",
+      "kind": "query"
+    },
+    "awsRoleSetupCompleted": {
+      "rpc": "11qrp5v/awsRoleSetupCompleted",
+      "kind": "query"
+    },
+    "11qrp5v/bedrockSetupCompleted": {
+      "rpc": "11qrp5v/bedrockSetupCompleted",
+      "kind": "query"
+    },
+    "bedrockSetupCompleted": {
+      "rpc": "11qrp5v/bedrockSetupCompleted",
+      "kind": "query"
+    },
+    "11qrp5v/langfuseSetupCompleted": {
+      "rpc": "11qrp5v/langfuseSetupCompleted",
+      "kind": "query"
+    },
+    "langfuseSetupCompleted": {
+      "rpc": "11qrp5v/langfuseSetupCompleted",
+      "kind": "query"
+    },
+    "11qrp5v/listOpenShellBrokers": {
+      "rpc": "11qrp5v/listOpenShellBrokers",
+      "kind": "query"
+    },
+    "listOpenShellBrokers": {
+      "rpc": "11qrp5v/listOpenShellBrokers",
+      "kind": "query"
+    },
+    "11qrp5v/initializeBedrockIntegrationSetup": {
+      "rpc": "11qrp5v/initializeBedrockIntegrationSetup",
+      "kind": "form"
+    },
+    "initializeBedrockIntegrationSetup": {
+      "rpc": "11qrp5v/initializeBedrockIntegrationSetup",
+      "kind": "form"
+    },
+    "11qrp5v/initializeLangfuseLogIngestSetup": {
+      "rpc": "11qrp5v/initializeLangfuseLogIngestSetup",
+      "kind": "form"
+    },
+    "initializeLangfuseLogIngestSetup": {
+      "rpc": "11qrp5v/initializeLangfuseLogIngestSetup",
+      "kind": "form"
+    },
+    "11qrp5v/issueAwsExternalId": {
+      "rpc": "11qrp5v/issueAwsExternalId",
+      "kind": "form"
+    },
+    "issueAwsExternalId": {
+      "rpc": "11qrp5v/issueAwsExternalId",
+      "kind": "form"
+    },
+    "11qrp5v/onboardAgentforce": {
+      "rpc": "11qrp5v/onboardAgentforce",
+      "kind": "form"
+    },
+    "onboardAgentforce": {
+      "rpc": "11qrp5v/onboardAgentforce",
+      "kind": "form"
+    },
+    "11qrp5v/onboardAzureFoundry": {
+      "rpc": "11qrp5v/onboardAzureFoundry",
+      "kind": "form"
+    },
+    "onboardAzureFoundry": {
+      "rpc": "11qrp5v/onboardAzureFoundry",
+      "kind": "form"
+    },
+    "11qrp5v/onboardBedrockIntegration": {
+      "rpc": "11qrp5v/onboardBedrockIntegration",
+      "kind": "form"
+    },
+    "onboardBedrockIntegration": {
+      "rpc": "11qrp5v/onboardBedrockIntegration",
+      "kind": "form"
+    },
+    "11qrp5v/onboardBrowserExtension": {
+      "rpc": "11qrp5v/onboardBrowserExtension",
+      "kind": "form"
+    },
+    "onboardBrowserExtension": {
+      "rpc": "11qrp5v/onboardBrowserExtension",
+      "kind": "form"
+    },
+    "11qrp5v/onboardCodingAgent": {
+      "rpc": "11qrp5v/onboardCodingAgent",
+      "kind": "form"
+    },
+    "onboardCodingAgent": {
+      "rpc": "11qrp5v/onboardCodingAgent",
+      "kind": "form"
+    },
+    "11qrp5v/onboardCrowdStrike": {
+      "rpc": "11qrp5v/onboardCrowdStrike",
+      "kind": "form"
+    },
+    "onboardCrowdStrike": {
+      "rpc": "11qrp5v/onboardCrowdStrike",
+      "kind": "form"
+    },
+    "11qrp5v/onboardCustomAgent": {
+      "rpc": "11qrp5v/onboardCustomAgent",
+      "kind": "form"
+    },
+    "onboardCustomAgent": {
+      "rpc": "11qrp5v/onboardCustomAgent",
+      "kind": "form"
+    },
+    "11qrp5v/onboardDatabricks": {
+      "rpc": "11qrp5v/onboardDatabricks",
+      "kind": "form"
+    },
+    "onboardDatabricks": {
+      "rpc": "11qrp5v/onboardDatabricks",
+      "kind": "form"
+    },
+    "11qrp5v/onboardDefender": {
+      "rpc": "11qrp5v/onboardDefender",
+      "kind": "form"
+    },
+    "onboardDefender": {
+      "rpc": "11qrp5v/onboardDefender",
+      "kind": "form"
+    },
+    "11qrp5v/onboardEndpoint": {
+      "rpc": "11qrp5v/onboardEndpoint",
+      "kind": "form"
+    },
+    "onboardEndpoint": {
+      "rpc": "11qrp5v/onboardEndpoint",
+      "kind": "form"
+    },
+    "11qrp5v/onboardGateway": {
+      "rpc": "11qrp5v/onboardGateway",
+      "kind": "form"
+    },
+    "onboardGateway": {
+      "rpc": "11qrp5v/onboardGateway",
+      "kind": "form"
+    },
+    "11qrp5v/onboardGcpAgentPlatform": {
+      "rpc": "11qrp5v/onboardGcpAgentPlatform",
+      "kind": "form"
+    },
+    "onboardGcpAgentPlatform": {
+      "rpc": "11qrp5v/onboardGcpAgentPlatform",
+      "kind": "form"
+    },
+    "11qrp5v/onboardGcpModelLogs": {
+      "rpc": "11qrp5v/onboardGcpModelLogs",
+      "kind": "form"
+    },
+    "onboardGcpModelLogs": {
+      "rpc": "11qrp5v/onboardGcpModelLogs",
+      "kind": "form"
+    },
+    "11qrp5v/onboardJamf": {
+      "rpc": "11qrp5v/onboardJamf",
+      "kind": "form"
+    },
+    "onboardJamf": {
+      "rpc": "11qrp5v/onboardJamf",
+      "kind": "form"
+    },
+    "11qrp5v/onboardLangfuse": {
+      "rpc": "11qrp5v/onboardLangfuse",
+      "kind": "form"
+    },
+    "onboardLangfuse": {
+      "rpc": "11qrp5v/onboardLangfuse",
+      "kind": "form"
+    },
+    "11qrp5v/onboardOpenAiEnterprise": {
+      "rpc": "11qrp5v/onboardOpenAiEnterprise",
+      "kind": "form"
+    },
+    "onboardOpenAiEnterprise": {
+      "rpc": "11qrp5v/onboardOpenAiEnterprise",
+      "kind": "form"
+    },
+    "11qrp5v/onboardOpenShell": {
+      "rpc": "11qrp5v/onboardOpenShell",
+      "kind": "form"
+    },
+    "onboardOpenShell": {
+      "rpc": "11qrp5v/onboardOpenShell",
+      "kind": "form"
+    },
+    "11qrp5v/onboardSnowflake": {
+      "rpc": "11qrp5v/onboardSnowflake",
+      "kind": "form"
+    },
+    "onboardSnowflake": {
+      "rpc": "11qrp5v/onboardSnowflake",
+      "kind": "form"
+    },
+    "11qrp5v/onboardZscaler": {
+      "rpc": "11qrp5v/onboardZscaler",
+      "kind": "form"
+    },
+    "onboardZscaler": {
+      "rpc": "11qrp5v/onboardZscaler",
+      "kind": "form"
+    },
+    "11qrp5v/prepareBedrockAscendRole": {
+      "rpc": "11qrp5v/prepareBedrockAscendRole",
+      "kind": "form"
+    },
+    "prepareBedrockAscendRole": {
+      "rpc": "11qrp5v/prepareBedrockAscendRole",
+      "kind": "form"
+    },
+    "11qrp5v/prepareBedrockDefendRole": {
+      "rpc": "11qrp5v/prepareBedrockDefendRole",
+      "kind": "form"
+    },
+    "prepareBedrockDefendRole": {
+      "rpc": "11qrp5v/prepareBedrockDefendRole",
+      "kind": "form"
+    },
+    "14tfkah/logout": {
+      "rpc": "14tfkah/logout",
+      "kind": "command"
+    },
+    "logout": {
+      "rpc": "14tfkah/logout",
+      "kind": "command"
+    },
+    "14tfkah/current": {
+      "rpc": "14tfkah/current",
+      "kind": "query"
+    },
+    "14tfkah/session_check": {
+      "rpc": "14tfkah/session_check",
+      "kind": "query"
+    },
+    "1kx3dx2/dispute": {
+      "rpc": "1kx3dx2/dispute",
+      "kind": "command"
+    },
+    "dispute": {
+      "rpc": "1kx3dx2/dispute",
+      "kind": "command"
+    },
+    "1kx3dx2/flag": {
+      "rpc": "1kx3dx2/flag",
+      "kind": "command"
+    },
+    "flag": {
+      "rpc": "1kx3dx2/flag",
+      "kind": "command"
+    },
+    "1kx3dx2/resolve": {
+      "rpc": "1kx3dx2/resolve",
+      "kind": "command"
+    },
+    "resolve": {
+      "rpc": "1kx3dx2/resolve",
+      "kind": "command"
+    },
+    "1kx3dx2/undispute": {
+      "rpc": "1kx3dx2/undispute",
+      "kind": "command"
+    },
+    "undispute": {
+      "rpc": "1kx3dx2/undispute",
+      "kind": "command"
+    },
+    "1kx3dx2/unflag": {
+      "rpc": "1kx3dx2/unflag",
+      "kind": "command"
+    },
+    "unflag": {
+      "rpc": "1kx3dx2/unflag",
+      "kind": "command"
+    },
+    "5fxvie/getSession": {
+      "rpc": "5fxvie/getSession",
+      "kind": "query"
+    },
+    "getSession": {
+      "rpc": "5fxvie/getSession",
+      "kind": "query"
+    },
+    "5fxvie/revealSessionTurn": {
+      "rpc": "5fxvie/revealSessionTurn",
+      "kind": "query"
+    },
+    "revealSessionTurn": {
+      "rpc": "5fxvie/revealSessionTurn",
+      "kind": "query"
+    },
+    "1gllxat/platformOverviewListSessions": {
+      "rpc": "1gllxat/platformOverviewListSessions",
+      "kind": "command"
+    },
+    "1gllxat/getFinding": {
+      "rpc": "1gllxat/getFinding",
+      "kind": "query"
+    },
+    "1gllxat/getFindingInWindow": {
+      "rpc": "1gllxat/getFindingInWindow",
+      "kind": "query"
+    },
+    "1gllxat/getSessionDetail": {
+      "rpc": "1gllxat/getSessionDetail",
+      "kind": "query"
+    },
+    "1gllxat/getSessionDetections": {
+      "rpc": "1gllxat/getSessionDetections",
+      "kind": "query"
+    },
+    "1gllxat/getSessionTranscript": {
+      "rpc": "1gllxat/getSessionTranscript",
+      "kind": "query"
+    },
+    "1gllxat/listSessions": {
+      "rpc": "1gllxat/listSessions",
+      "kind": "query"
+    },
+    "1i6arvg/listPolicyGroupUsers": {
+      "rpc": "1i6arvg/listPolicyGroupUsers",
+      "kind": "query"
+    },
+    "listPolicyGroupUsers": {
+      "rpc": "1i6arvg/listPolicyGroupUsers",
+      "kind": "query"
+    },
+    "1i6arvg/listPolicyGroups": {
+      "rpc": "1i6arvg/listPolicyGroups",
+      "kind": "query"
+    },
+    "listPolicyGroups": {
+      "rpc": "1i6arvg/listPolicyGroups",
+      "kind": "query"
+    },
+    "1i6arvg/listPolicyPeople": {
+      "rpc": "1i6arvg/listPolicyPeople",
+      "kind": "query"
+    },
+    "listPolicyPeople": {
+      "rpc": "1i6arvg/listPolicyPeople",
+      "kind": "query"
+    },
+    "1w1vj2a/listNotificationDestinations": {
+      "rpc": "1w1vj2a/listNotificationDestinations",
+      "kind": "query"
+    },
+    "listNotificationDestinations": {
+      "rpc": "1w1vj2a/listNotificationDestinations",
+      "kind": "query"
+    },
+    "1w1vj2a/listResponseActions": {
+      "rpc": "1w1vj2a/listResponseActions",
+      "kind": "query"
+    },
+    "listResponseActions": {
+      "rpc": "1w1vj2a/listResponseActions",
+      "kind": "query"
+    },
+    "1w1vj2a/listSlackRecipients": {
+      "rpc": "1w1vj2a/listSlackRecipients",
+      "kind": "query"
+    },
+    "listSlackRecipients": {
+      "rpc": "1w1vj2a/listSlackRecipients",
+      "kind": "query"
+    },
+    "1gllxat/canAccessAgent": {
+      "rpc": "1gllxat/canAccessAgent",
+      "kind": "batch"
+    },
+    "canAccessAgent": {
+      "rpc": "1gllxat/canAccessAgent",
+      "kind": "batch"
+    },
+    "1i6arvg/getPolicyPerson": {
+      "rpc": "1i6arvg/getPolicyPerson",
+      "kind": "batch"
+    },
+    "getPolicyPerson": {
+      "rpc": "1i6arvg/getPolicyPerson",
+      "kind": "batch"
+    },
+    "1nv6b28/preview": {
+      "rpc": "1nv6b28/preview",
+      "kind": "command"
+    },
+    "preview": {
+      "rpc": "1nv6b28/preview",
+      "kind": "command"
+    },
+    "1nv6b28/getStream": {
+      "rpc": "1nv6b28/getStream",
+      "kind": "query"
+    },
+    "getStream": {
+      "rpc": "1nv6b28/getStream",
+      "kind": "query"
+    },
+    "1nv6b28/listSourceFields": {
+      "rpc": "1nv6b28/listSourceFields",
+      "kind": "query"
+    },
+    "listSourceFields": {
+      "rpc": "1nv6b28/listSourceFields",
+      "kind": "query"
+    },
+    "1nv6b28/listSources": {
+      "rpc": "1nv6b28/listSources",
+      "kind": "query"
+    },
+    "listSources": {
+      "rpc": "1nv6b28/listSources",
+      "kind": "query"
+    },
+    "1nv6b28/listStreamsForDestination": {
+      "rpc": "1nv6b28/listStreamsForDestination",
+      "kind": "query"
+    },
+    "listStreamsForDestination": {
+      "rpc": "1nv6b28/listStreamsForDestination",
+      "kind": "query"
+    },
+    "1nv6b28/createStream": {
+      "rpc": "1nv6b28/createStream",
+      "kind": "form"
+    },
+    "createStream": {
+      "rpc": "1nv6b28/createStream",
+      "kind": "form"
+    },
+    "1nv6b28/removeStream": {
+      "rpc": "1nv6b28/removeStream",
+      "kind": "form"
+    },
+    "removeStream": {
+      "rpc": "1nv6b28/removeStream",
+      "kind": "form"
+    },
+    "1nv6b28/setStreamEnabled": {
+      "rpc": "1nv6b28/setStreamEnabled",
+      "kind": "form"
+    },
+    "setStreamEnabled": {
+      "rpc": "1nv6b28/setStreamEnabled",
+      "kind": "form"
+    },
+    "1nv6b28/updateStream": {
+      "rpc": "1nv6b28/updateStream",
+      "kind": "form"
+    },
+    "updateStream": {
+      "rpc": "1nv6b28/updateStream",
+      "kind": "form"
+    },
+    "1ojjk5o/createCodingAgentApplication": {
+      "rpc": "1ojjk5o/createCodingAgentApplication",
+      "kind": "command"
+    },
+    "createCodingAgentApplication": {
+      "rpc": "1ojjk5o/createCodingAgentApplication",
+      "kind": "command"
+    },
+    "8o945u/get": {
+      "rpc": "8o945u/get",
+      "kind": "query"
+    },
+    "get": {
+      "rpc": "8o945u/get",
+      "kind": "query"
+    },
+    "8o945u/list": {
+      "rpc": "8o945u/list",
+      "kind": "query"
+    },
+    "8o945u/requireCreateAccess": {
+      "rpc": "8o945u/requireCreateAccess",
+      "kind": "query"
+    },
+    "requireCreateAccess": {
+      "rpc": "8o945u/requireCreateAccess",
+      "kind": "query"
+    },
+    "8o945u/createDeck": {
+      "rpc": "8o945u/createDeck",
+      "kind": "form"
+    },
+    "createDeck": {
+      "rpc": "8o945u/createDeck",
+      "kind": "form"
+    },
+    "8o945u/deleteDeck": {
+      "rpc": "8o945u/deleteDeck",
+      "kind": "form"
+    },
+    "deleteDeck": {
+      "rpc": "8o945u/deleteDeck",
+      "kind": "form"
+    },
+    "8o945u/updateDeck": {
+      "rpc": "8o945u/updateDeck",
+      "kind": "form"
+    },
+    "updateDeck": {
+      "rpc": "8o945u/updateDeck",
+      "kind": "form"
+    },
+    "166yio4/probe": {
+      "rpc": "166yio4/probe",
+      "kind": "command"
+    },
+    "probe": {
+      "rpc": "166yio4/probe",
+      "kind": "command"
+    },
+    "166yio4/get": {
+      "rpc": "166yio4/get",
+      "kind": "query"
+    },
+    "166yio4/getS3DeliveryRoleArn": {
+      "rpc": "166yio4/getS3DeliveryRoleArn",
+      "kind": "query"
+    },
+    "getS3DeliveryRoleArn": {
+      "rpc": "166yio4/getS3DeliveryRoleArn",
+      "kind": "query"
+    },
+    "166yio4/listDestinations": {
+      "rpc": "166yio4/listDestinations",
+      "kind": "query"
+    },
+    "listDestinations": {
+      "rpc": "166yio4/listDestinations",
+      "kind": "query"
+    },
+    "166yio4/createS3Destination": {
+      "rpc": "166yio4/createS3Destination",
+      "kind": "form"
+    },
+    "createS3Destination": {
+      "rpc": "166yio4/createS3Destination",
+      "kind": "form"
+    },
+    "166yio4/createSplunkHecDestination": {
+      "rpc": "166yio4/createSplunkHecDestination",
+      "kind": "form"
+    },
+    "createSplunkHecDestination": {
+      "rpc": "166yio4/createSplunkHecDestination",
+      "kind": "form"
+    },
+    "166yio4/createWebhookDestination": {
+      "rpc": "166yio4/createWebhookDestination",
+      "kind": "form"
+    },
+    "createWebhookDestination": {
+      "rpc": "166yio4/createWebhookDestination",
+      "kind": "form"
+    },
+    "166yio4/editS3Destination": {
+      "rpc": "166yio4/editS3Destination",
+      "kind": "form"
+    },
+    "editS3Destination": {
+      "rpc": "166yio4/editS3Destination",
+      "kind": "form"
+    },
+    "166yio4/editSplunkHecDestination": {
+      "rpc": "166yio4/editSplunkHecDestination",
+      "kind": "form"
+    },
+    "editSplunkHecDestination": {
+      "rpc": "166yio4/editSplunkHecDestination",
+      "kind": "form"
+    },
+    "166yio4/editWebhookDestination": {
+      "rpc": "166yio4/editWebhookDestination",
+      "kind": "form"
+    },
+    "editWebhookDestination": {
+      "rpc": "166yio4/editWebhookDestination",
+      "kind": "form"
+    },
+    "166yio4/remove": {
+      "rpc": "166yio4/remove",
+      "kind": "form"
+    },
+    "remove": {
+      "rpc": "166yio4/remove",
+      "kind": "form"
+    },
+    "166yio4/setDestinationStatus": {
+      "rpc": "166yio4/setDestinationStatus",
+      "kind": "form"
+    },
+    "setDestinationStatus": {
+      "rpc": "166yio4/setDestinationStatus",
+      "kind": "form"
+    },
+    "195pmnq/getHygieneCheckRows": {
+      "rpc": "195pmnq/getHygieneCheckRows",
+      "kind": "query"
+    },
+    "195pmnq/getPoliciesAndFindings": {
+      "rpc": "195pmnq/getPoliciesAndFindings",
+      "kind": "query"
+    },
+    "195pmnq/getResource": {
+      "rpc": "195pmnq/getResource",
+      "kind": "query"
+    },
+    "1a4scv0/appControlsForm": {
+      "rpc": "1a4scv0/appControlsForm",
+      "kind": "query"
+    },
+    "appControlsForm": {
+      "rpc": "1a4scv0/appControlsForm",
+      "kind": "query"
+    },
+    "1a4scv0/customControls": {
+      "rpc": "1a4scv0/customControls",
+      "kind": "query"
+    },
+    "customControls": {
+      "rpc": "1a4scv0/customControls",
+      "kind": "query"
+    },
+    "1a4scv0/globalSettings": {
+      "rpc": "1a4scv0/globalSettings",
+      "kind": "query"
+    },
+    "globalSettings": {
+      "rpc": "1a4scv0/globalSettings",
+      "kind": "query"
+    },
+    "1a4scv0/settings": {
+      "rpc": "1a4scv0/settings",
+      "kind": "batch"
+    },
+    "settings": {
+      "rpc": "1a4scv0/settings",
+      "kind": "batch"
+    },
+    "1imdg2c/platformOverviewListScanRuns": {
+      "rpc": "1imdg2c/platformOverviewListScanRuns",
+      "kind": "command"
+    },
+    "1imdg2c/platformOverviewListScannedArtifacts": {
+      "rpc": "1imdg2c/platformOverviewListScannedArtifacts",
+      "kind": "command"
+    },
+    "1imdg2c/platformOverviewListUnscannableResources": {
+      "rpc": "1imdg2c/platformOverviewListUnscannableResources",
+      "kind": "command"
+    },
+    "platformOverviewListUnscannableResources": {
+      "rpc": "1imdg2c/platformOverviewListUnscannableResources",
+      "kind": "command"
+    },
+    "1imdg2c/noScanLedgerRefresh": {
+      "rpc": "1imdg2c/noScanLedgerRefresh",
+      "kind": "query"
+    },
+    "noScanLedgerRefresh": {
+      "rpc": "1imdg2c/noScanLedgerRefresh",
+      "kind": "query"
+    },
+    "ohbn92/platforms": {
+      "rpc": "ohbn92/platforms",
+      "kind": "query"
+    },
+    "platforms": {
+      "rpc": "ohbn92/platforms",
+      "kind": "query"
+    },
+    "2ht3xe/find": {
+      "rpc": "2ht3xe/find",
+      "kind": "query"
+    },
+    "find": {
+      "rpc": "2ht3xe/find",
+      "kind": "query"
+    },
+    "2ht3xe/list": {
+      "rpc": "2ht3xe/list",
+      "kind": "query"
+    },
+    "2ht3xe/prompts": {
+      "rpc": "2ht3xe/prompts",
+      "kind": "query"
+    },
+    "prompts": {
+      "rpc": "2ht3xe/prompts",
+      "kind": "query"
+    },
+    "2ht3xe/create": {
+      "rpc": "2ht3xe/create",
+      "kind": "form"
+    },
+    "2ht3xe/remove": {
+      "rpc": "2ht3xe/remove",
+      "kind": "form"
+    },
+    "2ht3xe/update": {
+      "rpc": "2ht3xe/update",
+      "kind": "form"
+    },
+    "2ht3xe/promptCount": {
+      "rpc": "2ht3xe/promptCount",
+      "kind": "batch"
+    },
+    "promptCount": {
+      "rpc": "2ht3xe/promptCount",
+      "kind": "batch"
+    },
+    "oqhul9/updateApplicationContext": {
+      "rpc": "oqhul9/updateApplicationContext",
+      "kind": "command"
+    },
+    "updateApplicationContext": {
+      "rpc": "oqhul9/updateApplicationContext",
+      "kind": "command"
+    },
+    "oqhul9/updateBusinessContext": {
+      "rpc": "oqhul9/updateBusinessContext",
+      "kind": "command"
+    },
+    "updateBusinessContext": {
+      "rpc": "oqhul9/updateBusinessContext",
+      "kind": "command"
+    },
+    "oqhul9/getAgentSettings": {
+      "rpc": "oqhul9/getAgentSettings",
+      "kind": "query"
+    },
+    "oqhul9/getTenantSettings": {
+      "rpc": "oqhul9/getTenantSettings",
+      "kind": "query"
+    },
+    "u5109j/createCollection": {
+      "rpc": "u5109j/createCollection",
+      "kind": "command"
+    },
+    "createCollection": {
+      "rpc": "u5109j/createCollection",
+      "kind": "command"
+    },
+    "1ooshs8/listConnectors": {
+      "rpc": "1ooshs8/listConnectors",
+      "kind": "query"
+    },
+    "listConnectors": {
+      "rpc": "1ooshs8/listConnectors",
+      "kind": "query"
+    },
+    "1syv3ap/updateBindings": {
+      "rpc": "1syv3ap/updateBindings",
+      "kind": "command"
+    },
+    "updateBindings": {
+      "rpc": "1syv3ap/updateBindings",
+      "kind": "command"
+    },
+    "1syv3ap/policyControlsForm": {
+      "rpc": "1syv3ap/policyControlsForm",
+      "kind": "query"
+    },
+    "policyControlsForm": {
+      "rpc": "1syv3ap/policyControlsForm",
+      "kind": "query"
+    },
+    "1syv3ap/runtimePolicies": {
+      "rpc": "1syv3ap/runtimePolicies",
+      "kind": "batch"
+    },
+    "runtimePolicies": {
+      "rpc": "1syv3ap/runtimePolicies",
+      "kind": "batch"
+    },
+    "15fxt31/categories": {
+      "rpc": "15fxt31/categories",
+      "kind": "query"
+    },
+    "categories": {
+      "rpc": "15fxt31/categories",
+      "kind": "query"
+    },
+    "15fxt31/get": {
+      "rpc": "15fxt31/get",
+      "kind": "query"
+    },
+    "15fxt31/list": {
+      "rpc": "15fxt31/list",
+      "kind": "query"
+    },
+    "15fxt31/results": {
+      "rpc": "15fxt31/results",
+      "kind": "query"
+    },
+    "results": {
+      "rpc": "15fxt31/results",
+      "kind": "query"
+    },
+    "15fxt31/startRecon": {
+      "rpc": "15fxt31/startRecon",
+      "kind": "form"
+    },
+    "startRecon": {
+      "rpc": "15fxt31/startRecon",
+      "kind": "form"
+    },
+    "1i1148l/findEndpointIntegration": {
+      "rpc": "1i1148l/findEndpointIntegration",
+      "kind": "query"
+    },
+    "findEndpointIntegration": {
+      "rpc": "1i1148l/findEndpointIntegration",
+      "kind": "query"
+    },
+    "1i1148l/getIntegration": {
+      "rpc": "1i1148l/getIntegration",
+      "kind": "query"
+    },
+    "1i1148l/integrationKeyMutationNoop": {
+      "rpc": "1i1148l/integrationKeyMutationNoop",
+      "kind": "query"
+    },
+    "integrationKeyMutationNoop": {
+      "rpc": "1i1148l/integrationKeyMutationNoop",
+      "kind": "query"
+    },
+    "1i1148l/listAgentIntegrations": {
+      "rpc": "1i1148l/listAgentIntegrations",
+      "kind": "query"
+    },
+    "1i1148l/listIntegrationCredentialFields": {
+      "rpc": "1i1148l/listIntegrationCredentialFields",
+      "kind": "query"
+    },
+    "listIntegrationCredentialFields": {
+      "rpc": "1i1148l/listIntegrationCredentialFields",
+      "kind": "query"
+    },
+    "1i1148l/listIntegrationHostVersions": {
+      "rpc": "1i1148l/listIntegrationHostVersions",
+      "kind": "query"
+    },
+    "listIntegrationHostVersions": {
+      "rpc": "1i1148l/listIntegrationHostVersions",
+      "kind": "query"
+    },
+    "1i1148l/listIntegrationHosts": {
+      "rpc": "1i1148l/listIntegrationHosts",
+      "kind": "query"
+    },
+    "listIntegrationHosts": {
+      "rpc": "1i1148l/listIntegrationHosts",
+      "kind": "query"
+    },
+    "1i1148l/listIntegrationKeys": {
+      "rpc": "1i1148l/listIntegrationKeys",
+      "kind": "query"
+    },
+    "listIntegrationKeys": {
+      "rpc": "1i1148l/listIntegrationKeys",
+      "kind": "query"
+    },
+    "1i1148l/listIntegrationResources": {
+      "rpc": "1i1148l/listIntegrationResources",
+      "kind": "query"
+    },
+    "listIntegrationResources": {
+      "rpc": "1i1148l/listIntegrationResources",
+      "kind": "query"
+    },
+    "1i1148l/listIntegrations": {
+      "rpc": "1i1148l/listIntegrations",
+      "kind": "query"
+    },
+    "1i1148l/archiveIntegration": {
+      "rpc": "1i1148l/archiveIntegration",
+      "kind": "form"
+    },
+    "archiveIntegration": {
+      "rpc": "1i1148l/archiveIntegration",
+      "kind": "form"
+    },
+    "1i1148l/disableIntegration": {
+      "rpc": "1i1148l/disableIntegration",
+      "kind": "form"
+    },
+    "disableIntegration": {
+      "rpc": "1i1148l/disableIntegration",
+      "kind": "form"
+    },
+    "1i1148l/editIntegration": {
+      "rpc": "1i1148l/editIntegration",
+      "kind": "form"
+    },
+    "editIntegration": {
+      "rpc": "1i1148l/editIntegration",
+      "kind": "form"
+    },
+    "1i1148l/enableIntegration": {
+      "rpc": "1i1148l/enableIntegration",
+      "kind": "form"
+    },
+    "enableIntegration": {
+      "rpc": "1i1148l/enableIntegration",
+      "kind": "form"
+    },
+    "1i1148l/mintIntegrationKey": {
+      "rpc": "1i1148l/mintIntegrationKey",
+      "kind": "form"
+    },
+    "mintIntegrationKey": {
+      "rpc": "1i1148l/mintIntegrationKey",
+      "kind": "form"
+    },
+    "1i1148l/renameIntegration": {
+      "rpc": "1i1148l/renameIntegration",
+      "kind": "form"
+    },
+    "renameIntegration": {
+      "rpc": "1i1148l/renameIntegration",
+      "kind": "form"
+    },
+    "1i1148l/replaceIntegrationCredentials": {
+      "rpc": "1i1148l/replaceIntegrationCredentials",
+      "kind": "form"
+    },
+    "replaceIntegrationCredentials": {
+      "rpc": "1i1148l/replaceIntegrationCredentials",
+      "kind": "form"
+    },
+    "1i1148l/revealIntegrationKey": {
+      "rpc": "1i1148l/revealIntegrationKey",
+      "kind": "form"
+    },
+    "revealIntegrationKey": {
+      "rpc": "1i1148l/revealIntegrationKey",
+      "kind": "form"
+    },
+    "1i1148l/revokeIntegrationKey": {
+      "rpc": "1i1148l/revokeIntegrationKey",
+      "kind": "form"
+    },
+    "revokeIntegrationKey": {
+      "rpc": "1i1148l/revokeIntegrationKey",
+      "kind": "form"
+    },
+    "1i1148l/rotateIntegrationKey": {
+      "rpc": "1i1148l/rotateIntegrationKey",
+      "kind": "form"
+    },
+    "rotateIntegrationKey": {
+      "rpc": "1i1148l/rotateIntegrationKey",
+      "kind": "form"
+    },
+    "158czul/completeLogIngestConfig": {
+      "rpc": "158czul/completeLogIngestConfig",
+      "kind": "command"
+    },
+    "completeLogIngestConfig": {
+      "rpc": "158czul/completeLogIngestConfig",
+      "kind": "command"
+    },
+    "158czul/initializeLogIngestSetup": {
+      "rpc": "158czul/initializeLogIngestSetup",
+      "kind": "command"
+    },
+    "initializeLogIngestSetup": {
+      "rpc": "158czul/initializeLogIngestSetup",
+      "kind": "command"
+    },
+    "83csdb/previewIntegrationDeletion": {
+      "rpc": "83csdb/previewIntegrationDeletion",
+      "kind": "query"
+    },
+    "previewIntegrationDeletion": {
+      "rpc": "83csdb/previewIntegrationDeletion",
+      "kind": "query"
+    },
+    "83csdb/deleteIntegration": {
+      "rpc": "83csdb/deleteIntegration",
+      "kind": "form"
+    },
+    "deleteIntegration": {
+      "rpc": "83csdb/deleteIntegration",
+      "kind": "form"
+    },
+    "orgnd2/setAgentKilled": {
+      "rpc": "orgnd2/setAgentKilled",
+      "kind": "command"
+    },
+    "setAgentKilled": {
+      "rpc": "orgnd2/setAgentKilled",
+      "kind": "command"
+    },
+    "orgnd2/getAgentFindings": {
+      "rpc": "orgnd2/getAgentFindings",
+      "kind": "query"
+    },
+    "getAgentFindings": {
+      "rpc": "orgnd2/getAgentFindings",
+      "kind": "query"
+    },
+    "orgnd2/getAgentMcps": {
+      "rpc": "orgnd2/getAgentMcps",
+      "kind": "query"
+    },
+    "getAgentMcps": {
+      "rpc": "orgnd2/getAgentMcps",
+      "kind": "query"
+    },
+    "orgnd2/getAgentModels": {
+      "rpc": "orgnd2/getAgentModels",
+      "kind": "query"
+    },
+    "getAgentModels": {
+      "rpc": "orgnd2/getAgentModels",
+      "kind": "query"
+    },
+    "orgnd2/getAgentTelemetryOverview": {
+      "rpc": "orgnd2/getAgentTelemetryOverview",
+      "kind": "query"
+    },
+    "getAgentTelemetryOverview": {
+      "rpc": "orgnd2/getAgentTelemetryOverview",
+      "kind": "query"
+    },
+    "orgnd2/getAgentUsers": {
+      "rpc": "orgnd2/getAgentUsers",
+      "kind": "query"
+    },
+    "getAgentUsers": {
+      "rpc": "orgnd2/getAgentUsers",
+      "kind": "query"
+    },
+    "group/turn": {
+      "rpc": "group/turn",
+      "kind": "query"
+    },
+    "turn": {
+      "rpc": "group/turn",
+      "kind": "query"
+    },
+    "1ngq26h/getMcpProfileDetail": {
+      "rpc": "1ngq26h/getMcpProfileDetail",
+      "kind": "query"
+    },
+    "getMcpProfileDetail": {
+      "rpc": "1ngq26h/getMcpProfileDetail",
+      "kind": "query"
+    },
+    "1ngq26h/getMcpProfiles": {
+      "rpc": "1ngq26h/getMcpProfiles",
+      "kind": "query"
+    },
+    "getMcpProfiles": {
+      "rpc": "1ngq26h/getMcpProfiles",
+      "kind": "query"
+    },
+    "1ngq26h/getMcpProfilesForApp": {
+      "rpc": "1ngq26h/getMcpProfilesForApp",
+      "kind": "query"
+    },
+    "getMcpProfilesForApp": {
+      "rpc": "1ngq26h/getMcpProfilesForApp",
+      "kind": "query"
+    },
+    "1ngq26h/getMcpResource": {
+      "rpc": "1ngq26h/getMcpResource",
+      "kind": "query"
+    },
+    "getMcpResource": {
+      "rpc": "1ngq26h/getMcpResource",
+      "kind": "query"
+    },
+    "1t5e0ll/getRuntimeRiskRows": {
+      "rpc": "1t5e0ll/getRuntimeRiskRows",
+      "kind": "command"
+    },
+    "getRuntimeRiskRows": {
+      "rpc": "1t5e0ll/getRuntimeRiskRows",
+      "kind": "command"
+    },
+    "u4muqv/appStats": {
+      "rpc": "u4muqv/appStats",
+      "kind": "command"
+    },
+    "appStats": {
+      "rpc": "u4muqv/appStats",
+      "kind": "command"
+    },
+    "u4muqv/exchangeContext": {
+      "rpc": "u4muqv/exchangeContext",
+      "kind": "command"
+    },
+    "exchangeContext": {
+      "rpc": "u4muqv/exchangeContext",
+      "kind": "command"
+    },
+    "u4muqv/individualApplicationStats": {
+      "rpc": "u4muqv/individualApplicationStats",
+      "kind": "command"
+    },
+    "individualApplicationStats": {
+      "rpc": "u4muqv/individualApplicationStats",
+      "kind": "command"
+    },
+    "u4muqv/issueBreakdown": {
+      "rpc": "u4muqv/issueBreakdown",
+      "kind": "command"
+    },
+    "issueBreakdown": {
+      "rpc": "u4muqv/issueBreakdown",
+      "kind": "command"
+    },
+    "u4muqv/overviewFindings": {
+      "rpc": "u4muqv/overviewFindings",
+      "kind": "command"
+    },
+    "overviewFindings": {
+      "rpc": "u4muqv/overviewFindings",
+      "kind": "command"
+    },
+    "u4muqv/overviewStats": {
+      "rpc": "u4muqv/overviewStats",
+      "kind": "command"
+    },
+    "overviewStats": {
+      "rpc": "u4muqv/overviewStats",
+      "kind": "command"
+    },
+    "u4muqv/overviewUsers": {
+      "rpc": "u4muqv/overviewUsers",
+      "kind": "command"
+    },
+    "overviewUsers": {
+      "rpc": "u4muqv/overviewUsers",
+      "kind": "command"
+    },
+    "u4muqv/results": {
+      "rpc": "u4muqv/results",
+      "kind": "command"
+    },
+    "u4muqv/sessionExchanges": {
+      "rpc": "u4muqv/sessionExchanges",
+      "kind": "command"
+    },
+    "sessionExchanges": {
+      "rpc": "u4muqv/sessionExchanges",
+      "kind": "command"
+    },
+    "u4muqv/sessionsList": {
+      "rpc": "u4muqv/sessionsList",
+      "kind": "command"
+    },
+    "sessionsList": {
+      "rpc": "u4muqv/sessionsList",
+      "kind": "command"
+    },
+    "u4muqv/userBreakdown": {
+      "rpc": "u4muqv/userBreakdown",
+      "kind": "command"
+    },
+    "userBreakdown": {
+      "rpc": "u4muqv/userBreakdown",
+      "kind": "command"
+    },
+    "cis4e2/environmentApiKey": {
+      "rpc": "cis4e2/environmentApiKey",
+      "kind": "command"
+    },
+    "environmentApiKey": {
+      "rpc": "cis4e2/environmentApiKey",
+      "kind": "command"
+    },
+    "zw5wd/listAgentKillStates": {
+      "rpc": "zw5wd/listAgentKillStates",
+      "kind": "command"
+    },
+    "listAgentKillStates": {
+      "rpc": "zw5wd/listAgentKillStates",
+      "kind": "command"
+    },
+    "zw5wd/setAllAgentsKilled": {
+      "rpc": "zw5wd/setAllAgentsKilled",
+      "kind": "command"
+    },
+    "setAllAgentsKilled": {
+      "rpc": "zw5wd/setAllAgentsKilled",
+      "kind": "command"
+    },
+    "roofly/getSessions": {
+      "rpc": "roofly/getSessions",
+      "kind": "query"
+    },
+    "getSessions": {
+      "rpc": "roofly/getSessions",
+      "kind": "query"
+    },
+    "1p0kss8/getFocusedOverviewCharts": {
+      "rpc": "1p0kss8/getFocusedOverviewCharts",
+      "kind": "query"
+    },
+    "getFocusedOverviewCharts": {
+      "rpc": "1p0kss8/getFocusedOverviewCharts",
+      "kind": "query"
+    },
+    "13cg4na/getUserAgents": {
+      "rpc": "13cg4na/getUserAgents",
+      "kind": "query"
+    },
+    "getUserAgents": {
+      "rpc": "13cg4na/getUserAgents",
+      "kind": "query"
+    },
+    "13cg4na/getUserCounts": {
+      "rpc": "13cg4na/getUserCounts",
+      "kind": "query"
+    },
+    "getUserCounts": {
+      "rpc": "13cg4na/getUserCounts",
+      "kind": "query"
+    },
+    "13cg4na/getUserFindings": {
+      "rpc": "13cg4na/getUserFindings",
+      "kind": "query"
+    },
+    "getUserFindings": {
+      "rpc": "13cg4na/getUserFindings",
+      "kind": "query"
+    },
+    "13cg4na/getUserMcps": {
+      "rpc": "13cg4na/getUserMcps",
+      "kind": "query"
+    },
+    "getUserMcps": {
+      "rpc": "13cg4na/getUserMcps",
+      "kind": "query"
+    },
+    "13cg4na/getUserModels": {
+      "rpc": "13cg4na/getUserModels",
+      "kind": "query"
+    },
+    "getUserModels": {
+      "rpc": "13cg4na/getUserModels",
+      "kind": "query"
+    },
+    "1xsdk4l/getAnomalyBatches": {
+      "rpc": "1xsdk4l/getAnomalyBatches",
+      "kind": "query"
+    },
+    "getAnomalyBatches": {
+      "rpc": "1xsdk4l/getAnomalyBatches",
+      "kind": "query"
+    },
+    "1xsdk4l/getContinuousStats": {
+      "rpc": "1xsdk4l/getContinuousStats",
+      "kind": "query"
+    },
+    "getContinuousStats": {
+      "rpc": "1xsdk4l/getContinuousStats",
+      "kind": "query"
+    },
+    "e5i4xi/testConnection": {
+      "rpc": "e5i4xi/testConnection",
+      "kind": "command"
+    },
+    "testConnection": {
+      "rpc": "e5i4xi/testConnection",
+      "kind": "command"
+    },
+    "e5i4xi/get": {
+      "rpc": "e5i4xi/get",
+      "kind": "query"
+    },
+    "i62kwi/createApplication": {
+      "rpc": "i62kwi/createApplication",
+      "kind": "form"
+    },
+    "createApplication": {
+      "rpc": "i62kwi/createApplication",
+      "kind": "form"
+    },
+    "i62kwi/updateApplication": {
+      "rpc": "i62kwi/updateApplication",
+      "kind": "form"
+    },
+    "updateApplication": {
+      "rpc": "i62kwi/updateApplication",
+      "kind": "form"
+    },
+    "13quv3d/getPolicyEvidencePage": {
+      "rpc": "13quv3d/getPolicyEvidencePage",
+      "kind": "command"
+    },
+    "13quv3d/updateRuntimePolicyAction": {
+      "rpc": "13quv3d/updateRuntimePolicyAction",
+      "kind": "command"
+    },
+    "updateRuntimePolicyAction": {
+      "rpc": "13quv3d/updateRuntimePolicyAction",
+      "kind": "command"
+    },
+    "13quv3d/findingsNavAvailability": {
+      "rpc": "13quv3d/findingsNavAvailability",
+      "kind": "query"
+    },
+    "findingsNavAvailability": {
+      "rpc": "13quv3d/findingsNavAvailability",
+      "kind": "query"
+    },
+    "13quv3d/getRuntimeFindings": {
+      "rpc": "13quv3d/getRuntimeFindings",
+      "kind": "query"
+    },
+    "13quv3d/getRuntimePolicies": {
+      "rpc": "13quv3d/getRuntimePolicies",
+      "kind": "query"
+    },
+    "1i6mp1u/getCustomControl": {
+      "rpc": "1i6mp1u/getCustomControl",
+      "kind": "query"
+    },
+    "1i6mp1u/listCustomControls": {
+      "rpc": "1i6mp1u/listCustomControls",
+      "kind": "query"
+    },
+    "1i6mp1u/attachCustomControl": {
+      "rpc": "1i6mp1u/attachCustomControl",
+      "kind": "form"
+    },
+    "attachCustomControl": {
+      "rpc": "1i6mp1u/attachCustomControl",
+      "kind": "form"
+    },
+    "1i6mp1u/createCustomControl": {
+      "rpc": "1i6mp1u/createCustomControl",
+      "kind": "form"
+    },
+    "createCustomControl": {
+      "rpc": "1i6mp1u/createCustomControl",
+      "kind": "form"
+    },
+    "1i6mp1u/deleteCustomControl": {
+      "rpc": "1i6mp1u/deleteCustomControl",
+      "kind": "form"
+    },
+    "deleteCustomControl": {
+      "rpc": "1i6mp1u/deleteCustomControl",
+      "kind": "form"
+    },
+    "1i6mp1u/detachCustomControl": {
+      "rpc": "1i6mp1u/detachCustomControl",
+      "kind": "form"
+    },
+    "detachCustomControl": {
+      "rpc": "1i6mp1u/detachCustomControl",
+      "kind": "form"
+    },
+    "1i6mp1u/overrideCustomControlMode": {
+      "rpc": "1i6mp1u/overrideCustomControlMode",
+      "kind": "form"
+    },
+    "overrideCustomControlMode": {
+      "rpc": "1i6mp1u/overrideCustomControlMode",
+      "kind": "form"
+    },
+    "1i6mp1u/updateCustomControl": {
+      "rpc": "1i6mp1u/updateCustomControl",
+      "kind": "form"
+    },
+    "updateCustomControl": {
+      "rpc": "1i6mp1u/updateCustomControl",
+      "kind": "form"
+    },
+    "e6j9sd/platformOverviewGetFacets": {
+      "rpc": "e6j9sd/platformOverviewGetFacets",
+      "kind": "command"
+    },
+    "e6j9sd/platformOverviewGetInsightsFlow": {
+      "rpc": "e6j9sd/platformOverviewGetInsightsFlow",
+      "kind": "command"
+    },
+    "e6j9sd/platformOverviewGetInsightsOverview": {
+      "rpc": "e6j9sd/platformOverviewGetInsightsOverview",
+      "kind": "command"
+    },
+    "e6j9sd/platformOverviewGetInventoryFacets": {
+      "rpc": "e6j9sd/platformOverviewGetInventoryFacets",
+      "kind": "command"
+    },
+    "platformOverviewGetInventoryFacets": {
+      "rpc": "e6j9sd/platformOverviewGetInventoryFacets",
+      "kind": "command"
+    },
+    "e6j9sd/platformOverviewGetInventoryFlow": {
+      "rpc": "e6j9sd/platformOverviewGetInventoryFlow",
+      "kind": "command"
+    },
+    "platformOverviewGetInventoryFlow": {
+      "rpc": "e6j9sd/platformOverviewGetInventoryFlow",
+      "kind": "command"
+    },
+    "e6j9sd/platformOverviewListFindings": {
+      "rpc": "e6j9sd/platformOverviewListFindings",
+      "kind": "command"
+    },
+    "e6j9sd/getDefendInventoryFacets": {
+      "rpc": "e6j9sd/getDefendInventoryFacets",
+      "kind": "query"
+    },
+    "e6j9sd/getFacets": {
+      "rpc": "e6j9sd/getFacets",
+      "kind": "query"
+    },
+    "getFacets": {
+      "rpc": "e6j9sd/getFacets",
+      "kind": "query"
+    },
+    "e6j9sd/getInsightsFlow": {
+      "rpc": "e6j9sd/getInsightsFlow",
+      "kind": "query"
+    },
+    "getInsightsFlow": {
+      "rpc": "e6j9sd/getInsightsFlow",
+      "kind": "query"
+    },
+    "e6j9sd/getInsightsOverview": {
+      "rpc": "e6j9sd/getInsightsOverview",
+      "kind": "query"
+    },
+    "e6j9sd/getInsightsTimeseries": {
+      "rpc": "e6j9sd/getInsightsTimeseries",
+      "kind": "query"
+    },
+    "e6j9sd/getInventoryFlow": {
+      "rpc": "e6j9sd/getInventoryFlow",
+      "kind": "query"
+    },
+    "getInventoryFlow": {
+      "rpc": "e6j9sd/getInventoryFlow",
+      "kind": "query"
+    },
+    "e6j9sd/listFindings": {
+      "rpc": "e6j9sd/listFindings",
+      "kind": "query"
+    },
+    "1j02lf5/getDeviceSourceEnrichment": {
+      "rpc": "1j02lf5/getDeviceSourceEnrichment",
+      "kind": "query"
+    },
+    "getDeviceSourceEnrichment": {
+      "rpc": "1j02lf5/getDeviceSourceEnrichment",
+      "kind": "query"
+    },
+    "1j02lf5/getDirectoryDevice": {
+      "rpc": "1j02lf5/getDirectoryDevice",
+      "kind": "query"
+    },
+    "getDirectoryDevice": {
+      "rpc": "1j02lf5/getDirectoryDevice",
+      "kind": "query"
+    },
+    "1j02lf5/getDirectoryGroup": {
+      "rpc": "1j02lf5/getDirectoryGroup",
+      "kind": "query"
+    },
+    "getDirectoryGroup": {
+      "rpc": "1j02lf5/getDirectoryGroup",
+      "kind": "query"
+    },
+    "1j02lf5/getDirectoryPersonGroups": {
+      "rpc": "1j02lf5/getDirectoryPersonGroups",
+      "kind": "query"
+    },
+    "getDirectoryPersonGroups": {
+      "rpc": "1j02lf5/getDirectoryPersonGroups",
+      "kind": "query"
+    },
+    "1j02lf5/getDirectorySourceEnrichment": {
+      "rpc": "1j02lf5/getDirectorySourceEnrichment",
+      "kind": "query"
+    },
+    "getDirectorySourceEnrichment": {
+      "rpc": "1j02lf5/getDirectorySourceEnrichment",
+      "kind": "query"
+    },
+    "1j02lf5/listDirectoryDevices": {
+      "rpc": "1j02lf5/listDirectoryDevices",
+      "kind": "query"
+    },
+    "listDirectoryDevices": {
+      "rpc": "1j02lf5/listDirectoryDevices",
+      "kind": "query"
+    },
+    "1j02lf5/listDirectoryGroupMembers": {
+      "rpc": "1j02lf5/listDirectoryGroupMembers",
+      "kind": "query"
+    },
+    "listDirectoryGroupMembers": {
+      "rpc": "1j02lf5/listDirectoryGroupMembers",
+      "kind": "query"
+    },
+    "1j02lf5/listDirectoryGroups": {
+      "rpc": "1j02lf5/listDirectoryGroups",
+      "kind": "query"
+    },
+    "listDirectoryGroups": {
+      "rpc": "1j02lf5/listDirectoryGroups",
+      "kind": "query"
+    },
+    "1j02lf5/listDirectoryPeople": {
+      "rpc": "1j02lf5/listDirectoryPeople",
+      "kind": "query"
+    },
+    "listDirectoryPeople": {
+      "rpc": "1j02lf5/listDirectoryPeople",
+      "kind": "query"
+    },
+    "1j02lf5/scimSetupNoop": {
+      "rpc": "1j02lf5/scimSetupNoop",
+      "kind": "query"
+    },
+    "scimSetupNoop": {
+      "rpc": "1j02lf5/scimSetupNoop",
+      "kind": "query"
+    },
+    "2u6i24/getGuardrailTunableConfiguration": {
+      "rpc": "2u6i24/getGuardrailTunableConfiguration",
+      "kind": "query"
+    },
+    "getGuardrailTunableConfiguration": {
+      "rpc": "2u6i24/getGuardrailTunableConfiguration",
+      "kind": "query"
+    },
+    "2u6i24/getPolicyCustomGuardrail": {
+      "rpc": "2u6i24/getPolicyCustomGuardrail",
+      "kind": "query"
+    },
+    "getPolicyCustomGuardrail": {
+      "rpc": "2u6i24/getPolicyCustomGuardrail",
+      "kind": "query"
+    },
+    "1aivbb4/getAgentListExceptionBaseline": {
+      "rpc": "1aivbb4/getAgentListExceptionBaseline",
+      "kind": "query"
+    },
+    "getAgentListExceptionBaseline": {
+      "rpc": "1aivbb4/getAgentListExceptionBaseline",
+      "kind": "query"
+    },
+    "1j02lf5/setUpScim": {
+      "rpc": "1j02lf5/setUpScim",
+      "kind": "form"
+    },
+    "setUpScim": {
+      "rpc": "1j02lf5/setUpScim",
+      "kind": "form"
+    },
+    "2u6i24/refreshAgentGuardrail": {
+      "rpc": "2u6i24/refreshAgentGuardrail",
+      "kind": "form"
+    },
+    "refreshAgentGuardrail": {
+      "rpc": "2u6i24/refreshAgentGuardrail",
+      "kind": "form"
+    },
+    "2u6i24/saveAgentGuardrail": {
+      "rpc": "2u6i24/saveAgentGuardrail",
+      "kind": "form"
+    },
+    "saveAgentGuardrail": {
+      "rpc": "2u6i24/saveAgentGuardrail",
+      "kind": "form"
+    },
+    "1aivbb4/refreshAgentListException": {
+      "rpc": "1aivbb4/refreshAgentListException",
+      "kind": "form"
+    },
+    "refreshAgentListException": {
+      "rpc": "1aivbb4/refreshAgentListException",
+      "kind": "form"
+    },
+    "1aivbb4/saveAgentListException": {
+      "rpc": "1aivbb4/saveAgentListException",
+      "kind": "form"
+    },
+    "saveAgentListException": {
+      "rpc": "1aivbb4/saveAgentListException",
+      "kind": "form"
+    },
+    "1jpbgxh/recalculateComplianceResults": {
+      "rpc": "1jpbgxh/recalculateComplianceResults",
+      "kind": "command"
+    },
+    "recalculateComplianceResults": {
+      "rpc": "1jpbgxh/recalculateComplianceResults",
+      "kind": "command"
+    },
+    "1jpbgxh/applicationCompliance": {
+      "rpc": "1jpbgxh/applicationCompliance",
+      "kind": "query"
+    },
+    "applicationCompliance": {
+      "rpc": "1jpbgxh/applicationCompliance",
+      "kind": "query"
+    },
+    "1jpbgxh/getApplicationResults": {
+      "rpc": "1jpbgxh/getApplicationResults",
+      "kind": "query"
+    },
+    "getApplicationResults": {
+      "rpc": "1jpbgxh/getApplicationResults",
+      "kind": "query"
+    },
+    "1jpbgxh/getArgusStandardsDetails": {
+      "rpc": "1jpbgxh/getArgusStandardsDetails",
+      "kind": "query"
+    },
+    "getArgusStandardsDetails": {
+      "rpc": "1jpbgxh/getArgusStandardsDetails",
+      "kind": "query"
+    },
+    "1jpbgxh/getArgusStandardsMapping": {
+      "rpc": "1jpbgxh/getArgusStandardsMapping",
+      "kind": "query"
+    },
+    "getArgusStandardsMapping": {
+      "rpc": "1jpbgxh/getArgusStandardsMapping",
+      "kind": "query"
+    },
+    "1jpbgxh/getComplianceResultWithControls": {
+      "rpc": "1jpbgxh/getComplianceResultWithControls",
+      "kind": "query"
+    },
+    "getComplianceResultWithControls": {
+      "rpc": "1jpbgxh/getComplianceResultWithControls",
+      "kind": "query"
+    },
+    "1jpbgxh/getStandardWithSections": {
+      "rpc": "1jpbgxh/getStandardWithSections",
+      "kind": "query"
+    },
+    "getStandardWithSections": {
+      "rpc": "1jpbgxh/getStandardWithSections",
+      "kind": "query"
+    },
+    "1jpbgxh/getStandardsWithControls": {
+      "rpc": "1jpbgxh/getStandardsWithControls",
+      "kind": "query"
+    },
+    "getStandardsWithControls": {
+      "rpc": "1jpbgxh/getStandardsWithControls",
+      "kind": "query"
+    },
+    "52gflg/deletePolicyException": {
+      "rpc": "52gflg/deletePolicyException",
+      "kind": "command"
+    },
+    "deletePolicyException": {
+      "rpc": "52gflg/deletePolicyException",
+      "kind": "command"
+    },
+    "52gflg/getAgentPolicies": {
+      "rpc": "52gflg/getAgentPolicies",
+      "kind": "query"
+    },
+    "52gflg/getPolicy": {
+      "rpc": "52gflg/getPolicy",
+      "kind": "query"
+    },
+    "52gflg/getPolicyDefinitions": {
+      "rpc": "52gflg/getPolicyDefinitions",
+      "kind": "query"
+    },
+    "52gflg/getPolicyFindings": {
+      "rpc": "52gflg/getPolicyFindings",
+      "kind": "query"
+    },
+    "52gflg/listPolicies": {
+      "rpc": "52gflg/listPolicies",
+      "kind": "query"
+    },
+    "52gflg/listPolicyExceptions": {
+      "rpc": "52gflg/listPolicyExceptions",
+      "kind": "query"
+    },
+    "listPolicyExceptions": {
+      "rpc": "52gflg/listPolicyExceptions",
+      "kind": "query"
+    },
+    "52gflg/listPolicyUsers": {
+      "rpc": "52gflg/listPolicyUsers",
+      "kind": "query"
+    },
+    "listPolicyUsers": {
+      "rpc": "52gflg/listPolicyUsers",
+      "kind": "query"
+    },
+    "52gflg/listSharedLists": {
+      "rpc": "52gflg/listSharedLists",
+      "kind": "query"
+    },
+    "52gflg/listTargetAgents": {
+      "rpc": "52gflg/listTargetAgents",
+      "kind": "query"
+    },
+    "listTargetAgents": {
+      "rpc": "52gflg/listTargetAgents",
+      "kind": "query"
+    },
+    "52gflg/listTargetTags": {
+      "rpc": "52gflg/listTargetTags",
+      "kind": "query"
+    },
+    "listTargetTags": {
+      "rpc": "52gflg/listTargetTags",
+      "kind": "query"
+    },
+    "s1u231/sharedListDeletionOutcome": {
+      "rpc": "s1u231/sharedListDeletionOutcome",
+      "kind": "query"
+    },
+    "sharedListDeletionOutcome": {
+      "rpc": "s1u231/sharedListDeletionOutcome",
+      "kind": "query"
+    },
+    "52gflg/createSharedList": {
+      "rpc": "52gflg/createSharedList",
+      "kind": "form"
+    },
+    "createSharedList": {
+      "rpc": "52gflg/createSharedList",
+      "kind": "form"
+    },
+    "52gflg/deletePolicy": {
+      "rpc": "52gflg/deletePolicy",
+      "kind": "form"
+    },
+    "deletePolicy": {
+      "rpc": "52gflg/deletePolicy",
+      "kind": "form"
+    },
+    "52gflg/savePolicy": {
+      "rpc": "52gflg/savePolicy",
+      "kind": "form"
+    },
+    "savePolicy": {
+      "rpc": "52gflg/savePolicy",
+      "kind": "form"
+    },
+    "52gflg/setPolicyEnabled": {
+      "rpc": "52gflg/setPolicyEnabled",
+      "kind": "form"
+    },
+    "setPolicyEnabled": {
+      "rpc": "52gflg/setPolicyEnabled",
+      "kind": "form"
+    },
+    "52gflg/updateSharedList": {
+      "rpc": "52gflg/updateSharedList",
+      "kind": "form"
+    },
+    "updateSharedList": {
+      "rpc": "52gflg/updateSharedList",
+      "kind": "form"
+    },
+    "s1u231/deleteSharedList": {
+      "rpc": "s1u231/deleteSharedList",
+      "kind": "form"
+    },
+    "deleteSharedList": {
+      "rpc": "s1u231/deleteSharedList",
+      "kind": "form"
+    },
+    "s1u231/reconcileSharedListDeletion": {
+      "rpc": "s1u231/reconcileSharedListDeletion",
+      "kind": "form"
+    },
+    "reconcileSharedListDeletion": {
+      "rpc": "s1u231/reconcileSharedListDeletion",
+      "kind": "form"
+    },
+    "s1u231/refreshSharedLists": {
+      "rpc": "s1u231/refreshSharedLists",
+      "kind": "form"
+    },
+    "refreshSharedLists": {
+      "rpc": "s1u231/refreshSharedLists",
+      "kind": "form"
+    },
+    "52gflg/getControl": {
+      "rpc": "52gflg/getControl",
+      "kind": "batch"
+    },
+    "1j505gj/listDeviceSources": {
+      "rpc": "1j505gj/listDeviceSources",
+      "kind": "query"
+    },
+    "listDeviceSources": {
+      "rpc": "1j505gj/listDeviceSources",
+      "kind": "query"
+    },
+    "1j505gj/previewDeviceSourceDeletion": {
+      "rpc": "1j505gj/previewDeviceSourceDeletion",
+      "kind": "query"
+    },
+    "previewDeviceSourceDeletion": {
+      "rpc": "1j505gj/previewDeviceSourceDeletion",
+      "kind": "query"
+    },
+    "18dtqmq/listDirectorySources": {
+      "rpc": "18dtqmq/listDirectorySources",
+      "kind": "query"
+    },
+    "listDirectorySources": {
+      "rpc": "18dtqmq/listDirectorySources",
+      "kind": "query"
+    },
+    "18dtqmq/previewDirectorySourceDeletion": {
+      "rpc": "18dtqmq/previewDirectorySourceDeletion",
+      "kind": "query"
+    },
+    "previewDirectorySourceDeletion": {
+      "rpc": "18dtqmq/previewDirectorySourceDeletion",
+      "kind": "query"
+    },
+    "fb7wcm/getSlackDestinations": {
+      "rpc": "fb7wcm/getSlackDestinations",
+      "kind": "query"
+    },
+    "getSlackDestinations": {
+      "rpc": "fb7wcm/getSlackDestinations",
+      "kind": "query"
+    },
+    "fb7wcm/listSlackConnections": {
+      "rpc": "fb7wcm/listSlackConnections",
+      "kind": "query"
+    },
+    "listSlackConnections": {
+      "rpc": "fb7wcm/listSlackConnections",
+      "kind": "query"
+    },
+    "fb7wcm/searchSlackChannels": {
+      "rpc": "fb7wcm/searchSlackChannels",
+      "kind": "query"
+    },
+    "searchSlackChannels": {
+      "rpc": "fb7wcm/searchSlackChannels",
+      "kind": "query"
+    },
+    "fb7wcm/searchSlackPeople": {
+      "rpc": "fb7wcm/searchSlackPeople",
+      "kind": "query"
+    },
+    "searchSlackPeople": {
+      "rpc": "fb7wcm/searchSlackPeople",
+      "kind": "query"
+    },
+    "fb7wcm/slackConnectNoop": {
+      "rpc": "fb7wcm/slackConnectNoop",
+      "kind": "query"
+    },
+    "slackConnectNoop": {
+      "rpc": "fb7wcm/slackConnectNoop",
+      "kind": "query"
+    },
+    "1j505gj/archiveDeviceSource": {
+      "rpc": "1j505gj/archiveDeviceSource",
+      "kind": "form"
+    },
+    "archiveDeviceSource": {
+      "rpc": "1j505gj/archiveDeviceSource",
+      "kind": "form"
+    },
+    "1j505gj/deleteDeviceSource": {
+      "rpc": "1j505gj/deleteDeviceSource",
+      "kind": "form"
+    },
+    "deleteDeviceSource": {
+      "rpc": "1j505gj/deleteDeviceSource",
+      "kind": "form"
+    },
+    "1j505gj/disableDeviceSource": {
+      "rpc": "1j505gj/disableDeviceSource",
+      "kind": "form"
+    },
+    "disableDeviceSource": {
+      "rpc": "1j505gj/disableDeviceSource",
+      "kind": "form"
+    },
+    "1j505gj/enableDeviceSource": {
+      "rpc": "1j505gj/enableDeviceSource",
+      "kind": "form"
+    },
+    "enableDeviceSource": {
+      "rpc": "1j505gj/enableDeviceSource",
+      "kind": "form"
+    },
+    "1j505gj/renameDeviceSource": {
+      "rpc": "1j505gj/renameDeviceSource",
+      "kind": "form"
+    },
+    "renameDeviceSource": {
+      "rpc": "1j505gj/renameDeviceSource",
+      "kind": "form"
+    },
+    "1j505gj/replaceJamfCredentials": {
+      "rpc": "1j505gj/replaceJamfCredentials",
+      "kind": "form"
+    },
+    "replaceJamfCredentials": {
+      "rpc": "1j505gj/replaceJamfCredentials",
+      "kind": "form"
+    },
+    "1j505gj/verifyDeviceSource": {
+      "rpc": "1j505gj/verifyDeviceSource",
+      "kind": "form"
+    },
+    "verifyDeviceSource": {
+      "rpc": "1j505gj/verifyDeviceSource",
+      "kind": "form"
+    },
+    "18dtqmq/archiveDirectorySource": {
+      "rpc": "18dtqmq/archiveDirectorySource",
+      "kind": "form"
+    },
+    "archiveDirectorySource": {
+      "rpc": "18dtqmq/archiveDirectorySource",
+      "kind": "form"
+    },
+    "18dtqmq/connectEntra": {
+      "rpc": "18dtqmq/connectEntra",
+      "kind": "form"
+    },
+    "connectEntra": {
+      "rpc": "18dtqmq/connectEntra",
+      "kind": "form"
+    },
+    "18dtqmq/connectOkta": {
+      "rpc": "18dtqmq/connectOkta",
+      "kind": "form"
+    },
+    "connectOkta": {
+      "rpc": "18dtqmq/connectOkta",
+      "kind": "form"
+    },
+    "18dtqmq/deleteDirectorySource": {
+      "rpc": "18dtqmq/deleteDirectorySource",
+      "kind": "form"
+    },
+    "deleteDirectorySource": {
+      "rpc": "18dtqmq/deleteDirectorySource",
+      "kind": "form"
+    },
+    "18dtqmq/disableDirectorySource": {
+      "rpc": "18dtqmq/disableDirectorySource",
+      "kind": "form"
+    },
+    "disableDirectorySource": {
+      "rpc": "18dtqmq/disableDirectorySource",
+      "kind": "form"
+    },
+    "18dtqmq/enableDirectorySource": {
+      "rpc": "18dtqmq/enableDirectorySource",
+      "kind": "form"
+    },
+    "enableDirectorySource": {
+      "rpc": "18dtqmq/enableDirectorySource",
+      "kind": "form"
+    },
+    "18dtqmq/renameDirectorySource": {
+      "rpc": "18dtqmq/renameDirectorySource",
+      "kind": "form"
+    },
+    "renameDirectorySource": {
+      "rpc": "18dtqmq/renameDirectorySource",
+      "kind": "form"
+    },
+    "18dtqmq/replaceEntraCredentials": {
+      "rpc": "18dtqmq/replaceEntraCredentials",
+      "kind": "form"
+    },
+    "replaceEntraCredentials": {
+      "rpc": "18dtqmq/replaceEntraCredentials",
+      "kind": "form"
+    },
+    "18dtqmq/replaceOktaCredentials": {
+      "rpc": "18dtqmq/replaceOktaCredentials",
+      "kind": "form"
+    },
+    "replaceOktaCredentials": {
+      "rpc": "18dtqmq/replaceOktaCredentials",
+      "kind": "form"
+    },
+    "fb7wcm/deleteSlackConnection": {
+      "rpc": "fb7wcm/deleteSlackConnection",
+      "kind": "form"
+    },
+    "deleteSlackConnection": {
+      "rpc": "fb7wcm/deleteSlackConnection",
+      "kind": "form"
+    },
+    "fb7wcm/saveSlackDestinations": {
+      "rpc": "fb7wcm/saveSlackDestinations",
+      "kind": "form"
+    },
+    "saveSlackDestinations": {
+      "rpc": "fb7wcm/saveSlackDestinations",
+      "kind": "form"
+    },
+    "fb7wcm/startSlackConnect": {
+      "rpc": "fb7wcm/startSlackConnect",
+      "kind": "form"
+    },
+    "startSlackConnect": {
+      "rpc": "fb7wcm/startSlackConnect",
+      "kind": "form"
+    },
+    "settings/controls": {
+      "rpc": "settings/controls",
+      "kind": "query"
+    },
+    "controls": {
+      "rpc": "settings/controls",
+      "kind": "query"
+    },
+    "zz6i74/deleteApplication": {
+      "rpc": "zz6i74/deleteApplication",
+      "kind": "command"
+    },
+    "deleteApplication": {
+      "rpc": "zz6i74/deleteApplication",
+      "kind": "command"
+    },
+    "zz6i74/list": {
+      "rpc": "zz6i74/list",
+      "kind": "command"
+    },
+    "zz6i74/updateApplication": {
+      "rpc": "zz6i74/updateApplication",
+      "kind": "command"
+    },
+    "zz6i74/get": {
+      "rpc": "zz6i74/get",
+      "kind": "query"
+    },
+    "zz6i74/getApplicationForEdit": {
+      "rpc": "zz6i74/getApplicationForEdit",
+      "kind": "query"
+    },
+    "getApplicationForEdit": {
+      "rpc": "zz6i74/getApplicationForEdit",
+      "kind": "query"
+    },
+    "q3m2e8/dispute": {
+      "rpc": "q3m2e8/dispute",
+      "kind": "command"
+    },
+    "q3m2e8/flag": {
+      "rpc": "q3m2e8/flag",
+      "kind": "command"
+    },
+    "q3m2e8/resolve": {
+      "rpc": "q3m2e8/resolve",
+      "kind": "command"
+    },
+    "q3m2e8/undispute": {
+      "rpc": "q3m2e8/undispute",
+      "kind": "command"
+    },
+    "q3m2e8/unflag": {
+      "rpc": "q3m2e8/unflag",
+      "kind": "command"
+    },
+    "b4ueqh/listPlatformTags": {
+      "rpc": "b4ueqh/listPlatformTags",
+      "kind": "query"
+    },
+    "listPlatformTags": {
+      "rpc": "b4ueqh/listPlatformTags",
+      "kind": "query"
+    },
+    "b4ueqh/createPlatformTag": {
+      "rpc": "b4ueqh/createPlatformTag",
+      "kind": "form"
+    },
+    "createPlatformTag": {
+      "rpc": "b4ueqh/createPlatformTag",
+      "kind": "form"
+    },
+    "b4ueqh/deletePlatformTag": {
+      "rpc": "b4ueqh/deletePlatformTag",
+      "kind": "form"
+    },
+    "deletePlatformTag": {
+      "rpc": "b4ueqh/deletePlatformTag",
+      "kind": "form"
+    },
+    "b4ueqh/updatePlatformTag": {
+      "rpc": "b4ueqh/updatePlatformTag",
+      "kind": "form"
+    },
+    "updatePlatformTag": {
+      "rpc": "b4ueqh/updatePlatformTag",
+      "kind": "form"
+    },
+    "funnel/voidReducer": {
+      "rpc": "funnel/voidReducer",
+      "kind": "query"
+    },
+    "voidReducer": {
+      "rpc": "funnel/voidReducer",
+      "kind": "query"
+    },
+    "1g8yx5y/downloadTurns": {
+      "rpc": "1g8yx5y/downloadTurns",
+      "kind": "command"
+    },
+    "1g8yx5y/agenticData": {
+      "rpc": "1g8yx5y/agenticData",
+      "kind": "query"
+    },
+    "agenticData": {
+      "rpc": "1g8yx5y/agenticData",
+      "kind": "query"
+    },
+    "1g8yx5y/getArgusTurn": {
+      "rpc": "1g8yx5y/getArgusTurn",
+      "kind": "query"
+    },
+    "1g8yx5y/getIrisTurn": {
+      "rpc": "1g8yx5y/getIrisTurn",
+      "kind": "query"
+    },
+    "1g8yx5y/getUnredactedInteraction": {
+      "rpc": "1g8yx5y/getUnredactedInteraction",
+      "kind": "query"
+    },
+    "1ggi5np/scannerDownloadUrl": {
+      "rpc": "1ggi5np/scannerDownloadUrl",
+      "kind": "command"
+    },
+    "scannerDownloadUrl": {
+      "rpc": "1ggi5np/scannerDownloadUrl",
+      "kind": "command"
+    },
+    "1ggi5np/downloadUrl": {
+      "rpc": "1ggi5np/downloadUrl",
+      "kind": "query"
+    },
+    "downloadUrl": {
+      "rpc": "1ggi5np/downloadUrl",
+      "kind": "query"
+    },
+    "1ggi5np/latestScannerReleases": {
+      "rpc": "1ggi5np/latestScannerReleases",
+      "kind": "query"
+    },
+    "latestScannerReleases": {
+      "rpc": "1ggi5np/latestScannerReleases",
+      "kind": "query"
+    },
+    "1ggi5np/manifest": {
+      "rpc": "1ggi5np/manifest",
+      "kind": "query"
+    },
+    "manifest": {
+      "rpc": "1ggi5np/manifest",
+      "kind": "query"
+    }
+  }
+}
