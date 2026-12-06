@@ -55,7 +55,7 @@ Your session is stored in macOS Keychain (`lurker-straiker-defend:stage`) so you
 
 - Connects to the Defend Portal (`app.{prod,stage,dev}.straiker.ai/_app/remote/*`) with full SvelteKit `devalue` (`__skrao`) encoding and decoding across 1,031 discovered remote RPCs.
 - Connects to the Defend Gateway APIs (`api.{prod,stage,dev}.straiker.ai`) across Scout (`/api/scout/v1/*`), Policy API (`/api/policy/v1/*`), Agent Config (`/api/agent-config/*`), Swatchd (`/api/agent-config/swatchd/*`), and the remote MCP endpoint (`/mcp/v1`).
-- Searches findings, blocks, runtime detections, false negatives (FNs), and static hygiene issues by specific agent name (for example `claude-code-do-not-delete`, `Saige_Slack_Acme`, `Y2K`, `demo_gw_noauth`) and by user identity (for example `yvt@straiker.ai`).
+- Searches findings, blocks, runtime detections, false negatives (FNs), and static hygiene issues by specific agent name and by user identity.
 - Pulls full multi-page session transcripts, user prompts, injected payloads, tool calls, assistant responses, and engine verdicts (FTM, Frontier, Falcon, Policy).
 - Maps tenant discoveries, onboarded applications, MCP servers, tools, skills, models, SaaS destinations, RBAC users, end users, and endpoint devices.
 - Sends live runtime detection probes to `/api/v1/detect`, `/api/v2/detect`, `/api/v3/detect`, and `/internal/detection/api/v1/detect`.
@@ -71,17 +71,17 @@ Your session is stored in macOS Keychain (`lurker-straiker-defend:stage`) so you
 
 ### Findings, Blocks, Customer Issues, and Triage
 - `defend_list_findings`: List and filter findings across `source` (`all`, `runtime`, `static`, `blocks`, `fn`, `customer_issues`, `runtime_risks`, `top_issues`, `issue_breakdown`, `dashboard_security`). Supports filtering by `agent_name`, `agent_id`, `identity_id`, `app_id`, `verdict_action` (`block`, `detect`, `allow`), `severity`, `category`, `check_id`, and `status`. When `include_conversation=True`, returns the prompt, injected payload, tool calls, assistant response, and detection signals for each runtime turn.
-- `defend_get_finding`: Fetch full details, evidence, affected agents/MCPs/models/users, session ID, turn ID, tool calls, and detection signals for any finding ID (`chk_...`, `ENG-...`, `FN...`, or Policy API UUID).
+- `defend_get_finding`: Fetch full details, evidence, affected agents/MCPs/models/users, session ID, turn ID, tool calls, and detection signals for any finding ID.
 - `defend_triage_finding`: Flag, unflag, dispute, undispute, resolve, or mute a finding.
 
 ### Sessions, Transcripts, and Runtime Turns
-- `defend_list_sessions`: List agent runtime sessions (`conv_...`, `sess_...`, UUIDs) and platform discovery scans, filtered by `agent_name`, `agent_id`, `identity_id`, `session_id`, `turn_id`, `app_id`, `has_findings`, and `verdict_action`.
+- `defend_list_sessions`: List agent runtime sessions and platform discovery scans, filtered by `agent_name`, `agent_id`, `identity_id`, `session_id`, `turn_id`, `app_id`, `has_findings`, and `verdict_action`.
 - `defend_get_session_transcript`: Fetch and decode all pages of a session transcript (`getSessionTranscript`), including chain-of-thought steps, tool calls, and detections.
-- `defend_get_turn`: Inspect a single turn (`pf-...`) via Argus (`getArgusTurn`), Iris (`getIrisTurn`), `exchangeContext`, and optional unredacted interaction records.
+- `defend_get_turn`: Inspect a single turn via Argus (`getArgusTurn`), Iris (`getIrisTurn`), `exchangeContext`, and optional unredacted interaction records.
 
 ### Agents, Inventory, and Estate Discoveries
 - `defend_overview_insights`: Fetch top-level Defend overview metrics, inventory counts, onboarded cloud integrations, scan status, and endpoint fleet summary.
-- `defend_list_agents`: List onboarded applications and AI agents, with name search via `query` (for example `query="claude-code-do-not-delete"`).
+- `defend_list_agents`: List onboarded applications and AI agents, with name search via `query`.
 - `defend_get_agent`: Get full details, blast radius topology, resolved controls, findings, and sessions for an agent by `agent_name` or `agent_id`.
 - `defend_list_inventory`: Query 24 inventory tables via `kind`: `agents`, `applications`, `mcp_servers`, `mcp_profiles`, `tools`, `tool_counts_by_server`, `skills`, `models`, `end_users`, `saas_destinations`, `app_resources`, `app_layout`, `discovered_components`, `component_scans`, `scan_runs`, `scanned_artifacts`, `unscannable_resources`, `accessed_web_urls`, `installed_packages`, `mcp_rows`, `system_files_accessed`, `kill_states`, `devices`, and `shadow_apps`.
 
@@ -99,41 +99,3 @@ Your session is stored in macOS Keychain (`lurker-straiker-defend:stage`) so you
 - `defend_discover_portal_rpcs`: Search all 1,031 discovered Portal SvelteKit RPCs by keyword.
 - `defend_call_portal_rpc`: Call any Portal RPC (`<hash>/<fn>` or `<fn>`) or Gateway REST path directly.
 - `defend_remote_mcp`: List or invoke tools on `https://api.{env}.straiker.ai/mcp/v1`.
-
-## Example Queries in Claude Code
-
-1. **Fetch all runtime blocks, detections, and FNs with full conversations for a specific user and agent:**
-   ```json
-   {
-     "name": "defend_list_findings",
-     "arguments": {
-       "source": "runtime",
-       "agent_name": "claude-code-do-not-delete",
-       "identity_id": "yvt@straiker.ai",
-       "include_conversation": true,
-       "window": "30d"
-     }
-   }
-   ```
-
-2. **Search all findings (static and runtime) for an agent by name:**
-   ```json
-   {
-     "name": "defend_list_findings",
-     "arguments": {
-       "agent_name": "claude-code-do-not-delete",
-       "window": "30d"
-     }
-   }
-   ```
-
-3. **Inspect a customer issue and its session transcript:**
-   ```json
-   {
-     "name": "defend_get_finding",
-     "arguments": {
-       "finding_id": "ENG-1865",
-       "include_evidence": true
-     }
-   }
-   ```
