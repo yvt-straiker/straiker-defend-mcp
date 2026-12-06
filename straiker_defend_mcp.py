@@ -3601,6 +3601,57 @@ class StraikerDefendClient:
             "matches": matches,
         }
 
+    def resolve_identity(self, identity_query: str, *, window: str = "all") -> dict[str, Any]:
+        """Resolve an identity email, handle, or `idn_...` ID (e.g. `'vinay@straiker.ai'`, `'yash@straiker.ai'`, `'yash'`) to its Portal `idn_...` IDs."""
+        q_raw = (identity_query or "").strip()
+        q = q_raw.lower()
+        if not q:
+            return {"query": "", "matched": False, "identity_ids": [], "matches": []}
+        if q_raw.startswith("idn_"):
+            return {
+                "query": q_raw,
+                "matched": True,
+                "identity_id": q_raw,
+                "identity_ids": [q_raw],
+                "handle": q_raw,
+                "matches": [{"id": q_raw, "handle": q_raw}],
+            }
+        matches: list[dict[str, Any]] = []
+        identity_ids: list[str] = []
+        resolved_handle = q_raw
+        if self.has_portal_cookie() and not self.should_use_remote_mcp_gateway():
+            try:
+                bounds = _window_bounds(window)
+                res = self.call_portal_rpc(
+                    "platformOverviewListEndUsers",
+                    _strip_none({**bounds, "q": q_raw}),
+                    kind="command",
+                )
+                items = res.get("items") or [] if isinstance(res, dict) else []
+                for it in items:
+                    if not isinstance(it, dict):
+                        continue
+                    iid = str(it.get("id") or "")
+                    hdl = str(it.get("handle") or it.get("label") or it.get("email") or iid)
+                    if q in hdl.lower() or q in iid.lower():
+                        matches.append(it)
+                        if iid and iid not in identity_ids:
+                            identity_ids.append(iid)
+                        if hdl.lower() == q or resolved_handle == q_raw:
+                            resolved_handle = hdl
+            except Exception:  # noqa: BLE001
+                pass
+        if not identity_ids and q_raw:
+            identity_ids.append(q_raw)
+        return {
+            "query": q_raw,
+            "matched": len(matches) > 0,
+            "identity_id": identity_ids[0] if identity_ids else q_raw,
+            "identity_ids": identity_ids,
+            "handle": resolved_handle,
+            "matches": matches,
+        }
+
     # -- Straiker Official Streamable-HTTP MCP Gateway (`POST api.{env}.straiker.ai/mcp/v1`) --
 
     def _post_remote_mcp_raw(self, body_obj: dict[str, Any], *, timeout: int = 30) -> tuple[dict[str, str], dict[str, Any] | None]:
@@ -4590,19 +4641,24 @@ def defend_list_findings(
             kind="query",
         )
     bounds = _window_bounds(window)
+    resolved_identity = _CLIENT.resolve_identity(identity_id, window=window) if identity_id.strip() else None
     payload = _strip_none(
         {
             "product_line": "defend",
             **bounds,
             "agent_id": resolved_agent["agent_ids"] if resolved_agent and resolved_agent.get("agent_ids") else None,
+            "identity_id": resolved_identity["identity_ids"] if resolved_identity and resolved_identity.get("identity_ids") else None,
             "category": category or None,
             "severity": severity or None,
             "cursor": cursor or None,
         }
     )
     portal_findings = _CLIENT.call_portal_rpc_paginated("platformOverviewListFindings", payload, kind="command")
-    if resolved_agent and isinstance(portal_findings, dict):
-        return {"resolved_agent": resolved_agent, **portal_findings}
+    if isinstance(portal_findings, dict):
+        if resolved_agent:
+            portal_findings = {"resolved_agent": resolved_agent, **portal_findings}
+        if resolved_identity:
+            portal_findings = {"resolved_identity": resolved_identity, **portal_findings}
     return portal_findings
 
 
@@ -4938,7 +4994,8 @@ def defend_list_sessions(
     elif agent_id.strip():
         payload["agent_id"] = [agent_id.strip()]
     if identity_id.strip():
-        payload["identity_id"] = [identity_id.strip()]
+        resolved_identity = _CLIENT.resolve_identity(identity_id, window=window)
+        payload["identity_id"] = resolved_identity["identity_ids"] if resolved_identity.get("identity_ids") else [identity_id.strip()]
     if cursor.strip():
         payload["cursor"] = cursor.strip()
     return _CLIENT.call_portal_rpc_paginated("platformOverviewListSessions", payload, kind="command", max_pages=5)
