@@ -3551,40 +3551,41 @@ class StraikerDefendClient:
             except Exception:  # noqa: BLE001
                 pass
 
-        # 2. Match against Stage applications & known agents
-        synth = self.synthesize_stage_inventory_and_discoveries()
-        for app in synth.get("applications") or []:
-            if not isinstance(app, dict):
-                continue
-            aid = str(app.get("application_id") or "")
-            ag_id = str(app.get("agent_id") or app.get("id") or aid)
-            ag_name = str(app.get("agent_name") or app.get("label") or app.get("name") or "")
-            pid = str(app.get("platform_id") or "")
-            known = [str(x) for x in (app.get("known_agents") or [])]
-            exact_known = next((ka for ka in known if ka.lower() == q), None)
-            partial_known = next((ka for ka in known if q in ka.lower()), None)
-            candidates = [aid.lower(), ag_id.lower(), ag_name.lower(), pid.lower(), str(app.get("name") or "").lower()]
-            if exact_known or partial_known or any(q == c or q in c for c in candidates if c):
-                matched_agent_label = exact_known or partial_known or ag_name or ag_id
-                matches.append(
-                    {
-                        "agent_id": matched_agent_label if (exact_known or partial_known) else ag_id,
-                        "agent_name": matched_agent_label,
-                        "application_id": aid,
-                        "platform_id": pid,
-                        "environment_id": app.get("environment_id"),
-                        "name": app.get("name"),
-                    }
-                )
-                cand_id = matched_agent_label if (exact_known or partial_known) else ag_id
-                if cand_id and cand_id not in agent_ids:
-                    agent_ids.append(cand_id)
-                if not resolved_app_id and aid:
-                    resolved_app_id = aid
-                if not resolved_platform_id and pid:
-                    resolved_platform_id = pid
-                if matched_agent_label:
-                    resolved_agent_name = matched_agent_label
+        # 2. Match against Stage applications & known agents (only when Portal RPC did not already match)
+        if not matches:
+            synth = self.synthesize_stage_inventory_and_discoveries()
+            for app in synth.get("applications") or []:
+                if not isinstance(app, dict):
+                    continue
+                aid = str(app.get("application_id") or "")
+                ag_id = str(app.get("agent_id") or app.get("id") or aid)
+                ag_name = str(app.get("agent_name") or app.get("label") or app.get("name") or "")
+                pid = str(app.get("platform_id") or "")
+                known = [str(x) for x in (app.get("known_agents") or [])]
+                exact_known = next((ka for ka in known if ka.lower() == q), None)
+                partial_known = next((ka for ka in known if q in ka.lower()), None)
+                candidates = [aid.lower(), ag_id.lower(), ag_name.lower(), pid.lower(), str(app.get("name") or "").lower()]
+                if exact_known or partial_known or any(q == c or q in c for c in candidates if c):
+                    matched_agent_label = exact_known or partial_known or ag_name or ag_id
+                    matches.append(
+                        {
+                            "agent_id": matched_agent_label if (exact_known or partial_known) else ag_id,
+                            "agent_name": matched_agent_label,
+                            "application_id": aid,
+                            "platform_id": pid,
+                            "environment_id": app.get("environment_id"),
+                            "name": app.get("name"),
+                        }
+                    )
+                    cand_id = matched_agent_label if (exact_known or partial_known) else ag_id
+                    if cand_id and cand_id not in agent_ids:
+                        agent_ids.append(cand_id)
+                    if not resolved_app_id and aid:
+                        resolved_app_id = aid
+                    if not resolved_platform_id and pid:
+                        resolved_platform_id = pid
+                    if matched_agent_label:
+                        resolved_agent_name = matched_agent_label
 
         if not agent_ids and q_raw:
             agent_ids.append(q_raw)
